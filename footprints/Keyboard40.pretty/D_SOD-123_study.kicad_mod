@@ -1,0 +1,79 @@
+(footprint "D_SOD-123_study"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "D1"
+		(at 0 -2 0)
+		(layer "F.Fab")
+		(uuid "40879368-cd40-5ade-b54a-09b6988d9f39")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "D_SOD-123_study"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5d8e28c3-7c38-5b9c-8956-69b0a43828cb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1bda762d-88c2-4e08-b2cd-ebae6fe8fea8")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "561ed4f4-91eb-4bd0-be3e-6273bcbb8fba")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -2.4 -0.65)
+		(end -2.4 0.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9de03c12-bd40-53ce-9533-d01ba5588f81")
+	)
+	(pad "1" smd roundrect
+		(at -1.65 0)
+		(size 0.9 1.2)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "d7999213-d523-5d06-9ace-09a97102d54a")
+	)
+	(pad "2" smd roundrect
+		(at 1.65 0)
+		(size 0.9 1.2)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.2)
+		(uuid "63635079-cf8d-534c-b008-bc04823cf2a8")
+	)
+	(embedded_fonts no)
+)

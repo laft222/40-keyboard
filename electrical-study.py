@@ -4,6 +4,8 @@ import re
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
+from controller_interface import HARNESS, SIGNALS
+
 ROOT = Path(__file__).resolve().parent
 LIB = Path("/usr/share/kicad/symbols")
 
@@ -22,8 +24,8 @@ def stock_symbol(library, name):
 
 def module_pins():
     # Seeed Plus pinout. Coordinates are local to the schematic symbol.
-    for i in range(14):
-        yield f"D{i}", 12.70, 17.78 - 2.54*i, 180, f"R{i}" if i < 6 else f"C{i-6}"
+    for i, signal in enumerate(SIGNALS):
+        yield f"D{i}", 12.70, 17.78 - 2.54*i, 180, signal
     yield "BAT+", -12.70, 12.70, 0, "BAT_1S"
     yield "BAT-", -12.70, 10.16, 0, "GND"
     yield "GND", -12.70, 7.62, 0, "GND"
@@ -51,12 +53,12 @@ def power_and_controller(page, project, effect):
     xj, yj = 345.44, 43.18
     parts = [
         f'(symbol (lib_id "Keyboard40:XIAO_nRF52840_Plus") (at {x} {y} 0) (unit 1) '
-        f'(in_bom yes) (on_board yes) (dnp no) (uuid "{uid("U1")}") '
+        f'(in_bom yes) (on_board no) (dnp no) (uuid "{uid("U1")}") '
         f'(property "Reference" "U1" (at {x} {y-22.86:.2f} 0) {effect}) '
         f'(property "Value" "XIAO nRF52840 Plus" (at {x} {y+19.05:.2f} 0) {effect}) '
         f'(instances (project "{project}" (path "/{page}" (reference "U1") (unit 1)))))',
         f'(symbol (lib_id "Connector_Generic:Conn_01x02") (at {xj} {yj} 0) (unit 1) '
-        f'(in_bom yes) (on_board yes) (dnp no) (uuid "{uid("J1")}") '
+        f'(in_bom yes) (on_board no) (dnp no) (uuid "{uid("J1")}") '
         f'(property "Reference" "J1" (at {xj} {yj-5.08:.2f} 0) {effect}) '
         f'(property "Value" "503048 PCM 1S battery interface" (at {xj+17.78:.2f} {yj-9:.2f} 0) {effect}) '
         f'(instances (project "{project}" (path "/{page}" (reference "J1") (unit 1)))))'
@@ -72,6 +74,19 @@ def power_and_controller(page, project, effect):
         parts.append(f'(wire (pts (xy {xj-5.08:.2f} {py:.2f}) (xy {xj-10.16:.2f} {py:.2f})) '
                      f'(stroke (width 0) (type default)) (uuid "{uid("Jwire"+net)}"))')
         parts.append(f'(label "{net}" (at {xj-10.16:.2f} {py:.2f} 0) {effect} (uuid "{uid("Jlabel"+net)}"))')
+    xp, yp = 388.62, 139.70
+    parts.append(
+        f'(symbol (lib_id "Connector_Generic:Conn_01x15") (at {xp} {yp} 0) (unit 1) '
+        f'(in_bom no) (on_board yes) (dnp no) (uuid "{uid("J2")}") '
+        f'(property "Reference" "J2" (at {xp} {yp-22.86:.2f} 0) {effect}) '
+        f'(property "Value" "Matrix solder pads" (at {xp} {yp+22.86:.2f} 0) {effect}) '
+        f'(instances (project "{project}" (path "/{page}" (reference "J2") (unit 1)))))'
+    )
+    for i, net in enumerate(HARNESS):
+        py = yp-17.78+2.54*i
+        parts.append(f'(wire (pts (xy {xp-5.08:.2f} {py:.2f}) (xy {xp-10.16:.2f} {py:.2f})) '
+                     f'(stroke (width 0) (type default)) (uuid "{uid("J2wire"+net)}"))')
+        parts.append(f'(label "{net}" (at {xp-10.16:.2f} {py:.2f} 0) {effect} (uuid "{uid("J2label"+net)}"))')
     return parts
 
 def main():
@@ -81,7 +96,7 @@ def main():
     content = [
         f'(kicad_sch (version 20250114) (generator "keyboard40") (uuid "{page}") (paper "A2")',
         '(title_block (title "Keyboard40 / provisional 6 x 8 matrix") (rev "A-study"))',
-        '(lib_symbols ' + stock_symbol("Switch", "SW_Push") + stock_symbol("Device", "D") + stock_symbol("Connector_Generic", "Conn_01x02") + module_symbol() + ')',
+        '(lib_symbols ' + stock_symbol("Switch", "SW_Push") + stock_symbol("Device", "D") + stock_symbol("Connector_Generic", "Conn_01x02") + stock_symbol("Connector_Generic", "Conn_01x15") + module_symbol() + ')',
     ]
     effect = '(effects (font (size 1.27 1.27)))'
     for i, entry in enumerate(entries):

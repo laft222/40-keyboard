@@ -1,0 +1,6 @@
+if SHIELD_KEYBOARD40
+
+config ZMK_KEYBOARD_NAME
+    default "Keyboard40"
+
+endif

@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
+from controller_interface import HARNESS
 from plate_geometry import stabilizer_pcb
 
 ROOT = Path(__file__).resolve().parent
@@ -48,7 +49,8 @@ def pad(ref, tag, pin, x, y, w, h, side, net):
 
 
 def switch(ref, x, y, row_net, link_net, angle=0):
-    parts = [reference(ref, x, y, "ChocV2_or_MX5_Hotswap", angle)]
+    footprint = "ChocV2_or_MX5_Hotswap_2u" if angle else "ChocV2_or_MX5_Hotswap"
+    parts = [reference(ref, x, y, footprint, angle)]
     for i, (dx, dy, diameter) in enumerate(ROUND_HOLES):
         parts.append(f'(pad "" np_thru_hole circle (at {dx} {dy}) (size {diameter} {diameter}) '
                      f'(drill {diameter}) (layers "*.Cu" "*.Mask") (uuid "{uid(ref, "hole", i)}"))')
@@ -72,13 +74,13 @@ def switch(ref, x, y, row_net, link_net, angle=0):
 def main():
     keys = list(csv.DictReader((ROOT / "switch-centers.csv").open(encoding="utf-8")))
     nets = {name: (i, name) for i, name in enumerate(
-        [f"R{i}" for i in range(6)] + [f"C{i}" for i in range(8)] + [
+        list(HARNESS) + [
             f"Net-(D{i}-A)" for i in range(1, len(keys) + 1)], 1
     )}
     source = (ROOT / "board-placement-study.kicad_pcb").read_text(encoding="utf-8").rstrip()
     header, drawing = source[:-1].split("\n(gr_rect", 1)
     header = header.replace('(paper "A4")', '(paper "A3")').replace(
-        '(44 "Edge.Cuts" user)', '(37 "B.SilkS" user "b.silkscreen") (49 "F.Fab" user) (44 "Edge.Cuts" user)'
+        '(44 "Edge.Cuts" user)', '(36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen") (49 "F.Fab" user) (44 "Edge.Cuts" user)'
     )
     output = [header]
     output.extend(f'(net {number} "{name}")' for number, name in nets.values())
@@ -99,6 +101,17 @@ def main():
         output.append(reference(ref, x+30, y+30, "M2_clearance") +
                       f'(pad "" np_thru_hole circle (at 0 0) (size 2.2 2.2) (drill 2.2) '
                       f'(layers "*.Cu" "*.Mask") (uuid "{uid(ref, "hole")}")))')
+    # Fifteen flat solder terminals for the lower-tray module wiring,
+    # located to the left of the antenna review area.
+    interconnect = [
+        reference("J2", 89.0, 31.0, "XIAO_wire_pads"),
+        f'(fp_text user "1" (at -1.5 0) (layer "B.SilkS") (uuid "{uid("J2", "pin1")}") '
+        '(effects (font (size 0.85 0.85) (thickness 0.12)) (justify mirror)))',
+    ]
+    for number, net in enumerate(HARNESS, 1):
+        dx = round((number-1)*2.1,3)
+        interconnect.append(pad("J2", "lead", number, dx, 0, 1.4, 1.65, "B", nets[net]))
+    output.append("\n".join(interconnect) + ")")
     for i, key in enumerate(keys, 1):
         x, y = float(key["x_mm"]) + 30, float(key["y_mm"]) + 30
         row = nets["R" + key["candidate_matrix_row"]]
@@ -110,7 +123,10 @@ def main():
             output.extend(stabilizer_pcb(key["ref"], x, y, uid, reference))
 
         ref = f"D{i}"
-        output.append(reference(ref, x, y - 8.15, "D_SOD-123_study") + "\n"
+        cathode = (f'(fp_line (start -2.4 -0.65) (end -2.4 0.65) '
+                   f'(stroke (width 0.12) (type solid)) (layer "F.SilkS") '
+                   f'(uuid "{uid(ref, "cathode")}"))')
+        output.append(reference(ref, x, y - 8.15, "D_SOD-123_study") + "\n" + cathode + "\n"
                       + pad(ref, "diode", 1, -1.65, 0, 0.9, 1.2, "F", col) + "\n"
                       + pad(ref, "diode", 2, 1.65, 0, 0.9, 1.2, "F", link) + ")")
     (ROOT / "hybrid-common-draft.kicad_pcb").write_text("\n".join(output) + "\n)\n", encoding="utf-8")

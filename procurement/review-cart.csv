@@ -1,0 +1,18 @@
+vendor,reference,description,use_qty,quote_qty,unit_jpy,evidence_state,condition
+JLCPCB,PCB,Keyboard40 2-layer bare PCB 1.6 mm,1,5,,QUOTE_PENDING,Independent manufacturing item in SPINE checkout
+JLCPCB,PLATE,Choc V2 FR4 plate 1.6 mm candidate,1,5,,QUOTE_PENDING,Confirm 1.6 mm plate retention and 2u after trial
+JLC3DP,CASE,One-piece 9600 Resin bottom case with spray paint,1,1,,QUOTE_PENDING,Confirm paint thickness or mask USB and mating surfaces
+Switch Science,U1,SEEED-102010672 XIAO nRF52840 Plus,1,1,1944,OBSERVED_REFERENCE,100+ at review; verify mark R 222-257139 on received revision
+DigiKey,D1-D44,Diodes Inc. 1N4148W-7-F SOD-123 candidate,44,50,,SKU_STOCK_PENDING,Combined with SPINE if same order and terms
+AliExpress,SW1-SW44,Kailh Deep Sea Silent Mini Choc V2 linear candidate,44,50,,SELLER_SKU_PENDING,Mounting pins and socket revision to be confirmed
+AliExpress,SO1-SO44,Kailh Choc V2 compatible PCB socket,44,50,,SELLER_SKU_PENDING,Populate only one socket family per board
+AliExpress,ST39L-ST40R,2u Choc V2 PCB screw-in stabilizer system,2,2,,SELLER_SKU_PENDING,Includes 2u wire; match cap stems and screw heads
+AliExpress,KEY1U,Uniform low-profile blank MX-stem caps 1u,38,38,,SELLER_SKU_PENDING,Verify profile and actual widths
+AliExpress,KEY125,Uniform low-profile blank MX-stem caps 1.25u,2,2,,SELLER_SKU_PENDING,Must match 1u profile
+AliExpress,KEY175,Uniform low-profile blank MX-stem caps 1.75u,2,2,,SELLER_SKU_PENDING,Check stem travel with edge press
+AliExpress,KEY200,Uniform low-profile blank MX-stem caps 2u with centered stem,2,2,,SELLER_SKU_PENDING,Must match both stabilizer mount points
+SPINE / AliExpress,J1,503048 protected 3.7 V 1S 800 mAh class,1,1,694,SPINE_LEDGER_REFERENCE,One pack per device; verify maximum dimensions PCM polarity current and seller shipping
+SPINE,M2,Suitable M2 fasteners from confirmed surplus,4,4,,SURPLUS_UNCONFIRMED,Size and available count must be checked
+Domestic or AliExpress,INSERT,Matching M2 insert for SLA trial,4,6,,SKU_STOCK_PENDING,Bore depth and installation method per insert drawing
+Domestic or AliExpress,WASHER,Nonmetallic silicone isolation washer,4,6,,SKU_STOCK_PENDING,Trial compression and case stop
+Domestic or AliExpress,J2,Insulated fine-stranded wire and nonmetallic strain relief,15,15,,SKU_STOCK_PENDING,Fourteen matrix signals and ground; no VBUS to keyboard PCB

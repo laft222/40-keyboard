@@ -47,7 +47,7 @@ def check_centers():
     arcs = re.findall(r'\(gr_arc \(start ([.0-9]+) ([.0-9]+)\)', plate_text)
     pcb_text = (ROOT / "hybrid-common-draft.kicad_pcb").read_text()
     placements = re.findall(
-        r'\(footprint "Keyboard40:ChocV2_or_MX5_Hotswap" \(layer "F.Cu"\) \(uuid "[^"]+"\) \(at ([\d.]+) ([\d.]+) ([-\d.]+)\)',
+        r'\(footprint "Keyboard40:ChocV2_or_MX5_Hotswap(?:_2u)?" \(layer "F.Cu"\) \(uuid "[^"]+"\) \(at ([\d.]+) ([\d.]+) ([-\d.]+)\)',
         pcb_text,
     )
     errs = []
@@ -72,8 +72,7 @@ def main():
     plate = position_board("plate", plate_top-1.6, 30)
     pg = shape("switch").rotate((0,0,0), (1,0,0), 90)
     assembled = pg.rotate((0,0,0), (0,0,1), 90)
-    # SW1 is representative: all 44 footprints are identically oriented, and
-    # the surrounding board edge and adjacent drills lie outside its body.
+    # SW1 checks the four possible heading conventions.
     x, y = float(rows[0]["x_mm"]), float(rows[0]["y_mm"])
     crop = box(x, y, switch_z, 17, 17, 18)
     pcb_local, plate_local = pcb.intersect(crop), plate.intersect(crop)
@@ -84,14 +83,12 @@ def main():
     best_switch = assembled.translate((x,y,switch_z))
     pcb_fit_volume = pcb_volumes[90]
     plate_fit_volume = round(common(best_switch, plate_local), 4)
-    wide_volumes = {}
+    switch_volumes = {}
     for key, angle in zip(rows, pcb_angles):
-        if not angle:
-            continue
         sx, sy = float(key["x_mm"]), float(key["y_mm"])
         trial = assembled.rotate((0,0,0),(0,0,1),-angle).translate((sx,sy,switch_z))
         window = box(sx,sy,switch_z,17,17,18)
-        wide_volumes[key["ref"]] = {
+        switch_volumes[key["ref"]] = {
             "switch_heading_degrees": 90-angle,
             "pcb_overlap_mm3": round(common(trial, pcb.intersect(window)), 4),
             "plate_overlap_mm3": round(common(trial, plate.intersect(window)), 4),
@@ -122,7 +119,8 @@ def main():
         "pcb_substrate_z_mm": [round(pcb.BoundingBox().zmin, 4), round(pcb.BoundingBox().zmax, 4)],
         "plate_substrate_z_mm": [round(plate.BoundingBox().zmin, 4), round(plate.BoundingBox().zmax, 4)],
         "switch_origin_z_mm": round(switch_z, 4),
-        "wide_switch_checks": wide_volumes,
+        "wide_switch_checks": {ref: switch_volumes[ref] for ref in ("SW39", "SW40")},
+        "all_switch_checks": switch_volumes,
     }
     (OUT / "results.json").write_text(json.dumps(result, indent=2)+"\n")
     print(json.dumps(result, indent=2), flush=True)

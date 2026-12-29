@@ -59,5 +59,227 @@
       "pcb_overlap_mm3": 0,
       "plate_overlap_mm3": 0
     }
+  },
+  "all_switch_checks": {
+    "SW1": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW2": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW3": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW4": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW5": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW6": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW7": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW8": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW9": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW10": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW11": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW12": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW13": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW14": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW15": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW16": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW17": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW18": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW19": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW20": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW21": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW22": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW23": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW24": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW25": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW26": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW27": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW28": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW29": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW30": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW31": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW32": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW33": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW34": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW35": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW36": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW37": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW38": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW39": {
+      "switch_heading_degrees": 0.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW40": {
+      "switch_heading_degrees": 0.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW41": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW42": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW43": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    },
+    "SW44": {
+      "switch_heading_degrees": 90.0,
+      "pcb_overlap_mm3": 0,
+      "plate_overlap_mm3": 0
+    }
   }
 }

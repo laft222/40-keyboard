@@ -1,0 +1,62 @@
+(footprint "M2_clearance"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "H1"
+		(at 0 -2 0)
+		(layer "F.Fab")
+		(uuid "31f4d1de-add9-5004-b9ba-2c602f7de14b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "M2_clearance"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "82f1efc1-c6ca-5682-ae6e-e03bb50e7ac9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "851b5415-4927-4918-af3d-1480184c5350")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "68d851a4-44f6-4121-a681-73537fa1d15a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 2.2 2.2)
+		(drill 2.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "e5bfe278-2394-57b6-8598-852186e8bc7a")
+	)
+	(embedded_fonts no)
+)

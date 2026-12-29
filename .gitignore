@@ -1,2 +1,4 @@
 .runtime/
 __pycache__/
+~*.lck
+*.kicad_prl

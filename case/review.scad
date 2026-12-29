@@ -43,6 +43,11 @@ shared_pack_xy = battery_xy + (battery_wh-shared_pack_wh)/2;
 xiao_wh = [17.8,21];
 xiao_z = 5.1;
 xiao_height = 4.5;  // Review envelope, includes module and onboard USB.
+xiao_locating_gap = 0.50; // Raw clearance beside module; mask the pad seats during paint.
+xiao_rail_width = 1.40;
+xiao_rail_top = 5.60; // Low ribs leave side solder joints accessible.
+xiao_rail_start = 4.0;
+xiao_rail_length = 10.0; // Stops short of the far end of the module.
 
 inside_lo = [for (d = [0:1]) pcb_min[d]-fit];
 inside_hi = [for (d = [0:1]) pcb_max[d]+fit];
@@ -120,6 +125,17 @@ module boss(cx,cy) {
         }
 }
 
+module xiao_location() {
+    // Adhesive at the bottom retains the module vertically. Low polymer ribs
+    // locate it at the USB-C end without adding fasteners or covering its far end.
+    for (dx = [-xiao_locating_gap-xiao_rail_width, xiao_wh[0]+xiao_locating_gap])
+        translate([xiao_xy[0]+dx,xiao_xy[1]+xiao_rail_start,floor-eps])
+            cube([xiao_rail_width,xiao_rail_length,xiao_rail_top-floor+eps]);
+    for (dx = [0.25, xiao_wh[0]-2.65])
+        translate([xiao_xy[0]+dx,xiao_xy[1]+xiao_wh[1]+xiao_locating_gap,floor-eps])
+            cube([2.4,xiao_rail_width,xiao_rail_top-floor+eps]);
+}
+
 module case_study() {
     assert(usb_recess >= 0 && nominal_engagement >= min_usb_engagement);
     assert(abs(fit-paint_offset-fit_finished) < 0.0001);
@@ -134,6 +150,7 @@ module case_study() {
     assert(pcb_under-insert_depth > floor);
     union() {
         tray();
+        xiao_location();
         for (p = mounts) boss(p[0],p[1]);
     }
 }

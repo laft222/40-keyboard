@@ -1,0 +1,69 @@
+(footprint "Choc2u_stabilizer"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "ST39L"
+		(at 0 -2 0)
+		(layer "F.Fab")
+		(uuid "2f9cbd2e-1226-5491-b540-b35510c12656")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Choc2u_stabilizer"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "401c193c-555f-56d0-852e-78fce530c663")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8468aae9-087f-492c-8010-6179513661f2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "71cfa563-29cf-4b40-a123-467eef6eac07")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "" np_thru_hole oval
+		(at 0 -8.24)
+		(size 3 4)
+		(drill oval 3 4)
+		(layers "*.Cu" "*.Mask")
+		(uuid "95d088e7-2408-5fda-965d-e71bfda831d3")
+	)
+	(pad "" np_thru_hole oval
+		(at 0 6.2)
+		(size 3.2 3.4)
+		(drill oval 3.2 3.4)
+		(layers "*.Cu" "*.Mask")
+		(uuid "4aa0562a-5c2f-5871-afa8-b5df791bbc60")
+	)
+	(embedded_fonts no)
+)
