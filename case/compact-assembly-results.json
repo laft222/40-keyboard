@@ -1,0 +1,51 @@
+{
+  "center_count": 44,
+  "max_xy_axis_error_mm": 5e-05,
+  "representative": "SW1",
+  "pcb_overlap_mm3_by_heading": {
+    "0": 0.0423,
+    "90": 0.8339,
+    "180": 0.5402,
+    "270": 1.3684
+  },
+  "pcb_overlap_mm3_at_display_heading": 0.8339,
+  "plate_overlap_mm3_at_display_heading": 0,
+  "choc_sample_contact_model_xy_mm_at_90": [
+    [
+      0,
+      5.9
+    ],
+    [
+      5,
+      3.8
+    ],
+    [
+      -5,
+      -5.15
+    ]
+  ],
+  "choc_current_board_hole_xy_mm": [
+    [
+      0,
+      5.9
+    ],
+    [
+      -5,
+      3.8
+    ],
+    [
+      5,
+      -5.15
+    ]
+  ],
+  "min_switch_to_conservative_inner_wall_mm": 2.575,
+  "pcb_substrate_z_mm": [
+    12.835,
+    14.365
+  ],
+  "plate_substrate_z_mm": [
+    14.985,
+    16.515
+  ],
+  "switch_origin_z_mm": 17.0
+}

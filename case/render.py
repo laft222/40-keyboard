@@ -2,6 +2,7 @@
 from pathlib import Path
 import csv
 import json
+import re
 import sys
 
 import bpy
@@ -9,7 +10,8 @@ from mathutils import Vector
 
 args = sys.argv[sys.argv.index("--") + 1:]
 mesh_path, output = map(Path, args[:2])
-assembly = len(args) > 2 and args[2] == "assembly"
+mode = args[2] if len(args) > 2 else "case"
+assembly = mode == "assembly"
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete(use_global=False)
 
@@ -18,6 +20,17 @@ def load_mesh(path, name, color):
     bpy.ops.wm.stl_import(filepath=str(path))
     obj = bpy.context.object
     obj.name = name
+    material = bpy.data.materials.new(name)
+    material.diffuse_color = (*color, 1)
+    obj.data.materials.append(material)
+    return obj
+
+
+def colored_box(name, low, size, color):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=tuple(a+b/2 for a,b in zip(low,size)))
+    obj = bpy.context.object
+    obj.name = name
+    obj.dimensions = size
     material = bpy.data.materials.new(name)
     material.diffuse_color = (*color, 1)
     obj.data.materials.append(material)
@@ -38,6 +51,26 @@ if assembly:
             switch.name = key["ref"]
             switch.location = (float(key["x_mm"]), float(key["y_mm"]), switch_z)
     bpy.data.objects.remove(sample, do_unlink=True)
+if mode in ("assembly", "lower"):
+    scad = (Path(__file__).parent / "review.scad").read_text()
+    def values(name):
+        raw = re.search(rf"^{name} = (.*?);", scad, re.M)[1]
+        return [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", raw)]
+
+    xw, xl = values("xiao_wh")
+    usb_x, = values("usb_x")
+    pcb_back = values("pcb_min")[1]
+    overhang, = values("usb_face_overhang")
+    xz, = values("xiao_z")
+    xh, = values("xiao_height")
+    colored_box("XIAO envelope", (usb_x-xw/2, pcb_back, xz), (xw,xl,xh), (0.15,0.48,0.76))
+    port_z, = values("usb_z")
+    colored_box("USB-C interface envelope", (usb_x-4.5, pcb_back-overhang, port_z-1.45), (9,overhang+0.8,2.9), (0.63,0.68,0.72))
+    bx, by = values("battery_xy")
+    bw, bl = values("battery_wh")
+    bz, = values("battery_z")
+    bh, = values("battery_height")
+    colored_box("Battery envelope", (bx,by,bz), (bw,bl,bh), (0.84,0.62,0.18))
 
 scene = bpy.context.scene
 scene.render.engine = "BLENDER_WORKBENCH"
@@ -50,9 +83,9 @@ shading = scene.display.shading
 shading.light = "STUDIO"
 shading.studio_light = "paint.sl"
 shading.color_type = "MATERIAL"
-shading.show_cavity = not assembly
+shading.show_cavity = mode == "case"
 shading.cavity_type = "BOTH"
-shading.show_shadows = not assembly
+shading.show_shadows = mode == "case"
 shading.show_specular_highlight = True
 shading.background_type = "WORLD"
 scene.world.color = (0.90, 0.93, 0.95)
@@ -63,7 +96,7 @@ camera.data.type = "ORTHO"
 camera.data.ortho_scale = 287
 camera.data.clip_end = 1500
 scene.camera = camera
-target = Vector((114.3, 29.1, 10.5))
+target = Vector((114.3, 38.1, 10.5))
 output.mkdir(parents=True, exist_ok=True)
 views = (
     ("rear", (-125, -280, 250), 287),
@@ -74,7 +107,10 @@ if assembly:
     views = (
         ("assembled", (110, 240, 305), 295),
         ("exploded", (115, -320, 260), 325),
+        ("lower-bay", (0, -90, 350), 310),
     )
+if mode == "lower":
+    views = (("lower-bay", (0, -90, 350), 310),)
 for name, direction, scale in views:
     if name == "exploded":
         pcb.location.z += 23
@@ -82,6 +118,10 @@ for name, direction, scale in views:
         for switch in [obj for obj in bpy.context.scene.objects if obj.name.startswith("SW")]:
             switch.location.z += 62
         target.z = 36
+    if name == "lower-bay" and assembly:
+        for obj in [pcb, plate] + [obj for obj in bpy.context.scene.objects if obj.name.startswith("SW")]:
+            obj.hide_render = True
+        target.z = 8
     camera.location = target + Vector(direction)
     camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.ortho_scale = scale

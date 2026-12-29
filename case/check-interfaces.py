@@ -59,12 +59,15 @@ def main():
     mounts = [box(x-r, y-r, 2*r, 2*r) for x, y in zip(mount_xy[::2], mount_xy[1::2])]
     assert all(not overlaps(battery, mount) for mount in mounts)
     assert all(min(m[0]-low[0], m[1]-low[1], high[0]-m[2], high[1]-m[3]) >= 0 for m in mounts)
-    prior_battery = box(battery[0], -18.0, *dimensions("battery_wh"))
-    battery_cases = {"prior": prior_battery, "current": battery}
     rear_gap = battery[1] - (low[1] - margin)
     assert rear_gap >= 1.0
     print(f"Current battery guide rear wall gap: {rear_gap:.2f} mm")
-    hits = {label: {"CHOC": set(), "MX": set()} for label in battery_cases}
+    xiao_width, xiao_length = dimensions("xiao_wh")
+    xiao = box(scalar("usb_x")-xiao_width/2, low[1], xiao_width, xiao_length)
+    assert not overlaps(xiao, battery)
+    assert all(not overlaps(xiao, mount) for mount in mounts)
+    obstacles = {"battery": battery, "XIAO": xiao}
+    hits = {label: {"CHOC": set(), "MX": set()} for label in obstacles}
     mount_hits = set()
     for fp in board.GetFootprints():
         for pad in fp.Pads():
@@ -74,21 +77,23 @@ def main():
             # The hybrid footprint puts the Choc lands toward the front
             # (positive local Y), and MX lands toward the rear.
             family = "CHOC" if pad.GetPosition().y > fp.GetPosition().y else "MX"
-            for label, area in battery_cases.items():
+            for label, area in obstacles.items():
                 if overlaps(area, copper):
                     hits[label][family].add(fp.GetReference())
             if any(overlaps(m, copper) for m in mounts):
                 mount_hits.add(fp.GetReference())
     for label, variants in hits.items():
         for variant, refs in variants.items():
-            print(f"Battery shadow ({label}, {variant}): {', '.join(sorted(refs)) or 'none'}")
+            print(f"Lower bay projection ({label}, {variant}): {', '.join(sorted(refs)) or 'none'}")
     print(f"Boss envelopes overlap back copper: {', '.join(sorted(mount_hits)) or 'none'}")
     # Guide dimensions from the review model, not a battery/switch measurement.
-    battery_support = scalar("floor") + 0.5
-    cell_height = 5.5
+    battery_support = scalar("battery_z")
+    cell_height = scalar("battery_height")
     allowed = scalar("pcb_under") - battery_support - cell_height
     print(f"Nominal gap above 5.50 mm battery mock-up: {allowed:.2f} mm")
     print(f"Available downward projection at 0.50 mm reserve: {allowed-0.5:.2f} mm")
+    xiao_gap = scalar("pcb_under")-scalar("xiao_z")-scalar("xiao_height")
+    print(f"XIAO to PCB underside: {xiao_gap:.2f} mm nominal, {xiao_gap-0.5:.2f} mm projection budget at 0.50 mm reserve")
     web = scalar("usb_wall_web")
     overhang = scalar("usb_face_overhang")
     study = scalar("plug_reach_study") - (web + margin - overhang)

@@ -81,7 +81,7 @@ def main():
         lambda m: f'({m[1]} {float(m[2])+10:.5f} {float(m[3])+10:.5f}', "(gr_rect" + drawing
     ))
     # 30 mm canvas offset also keeps the rear edge within the drawing sheet.
-    output.append(f'(gr_rect (start 27 6) (end 261.60 112.20) '
+    output.append(f'(gr_rect (start 29 29) (end 259.60 107.20) '
                   f'(stroke (width 0.05) (type solid)) (fill none) (layer "Edge.Cuts") (uuid "{uid("edge")}"))')
     for i, key in enumerate(keys, 1):
         x, y = float(key["x_mm"]) + 30, float(key["y_mm"]) + 30

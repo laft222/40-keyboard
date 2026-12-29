@@ -31,3 +31,5 @@ Choc用の穴だけを左右反転して発注すると、MX側の穴・ラン�
 - 上記PG1353参考STEPを作業用の assembly ディレクトリに switch.step として用意する。
 - 同ディレクトリに KiCad CLI の pcb export step --board-only で hybrid-common-draft.kicad_pcb を pcb.step、plate-fit-study.kicad_pcb を plate.step として書き出す。
 - case/assembly-study.py にその作業ディレクトリを渡すと、干渉値のJSONと、レンダリング用の位置合わせ済みメッシュを生成する。case/review.scad を同ディレクトリの case.stl に書き出し、case/render.py に case.stl・作業ディレクトリ・assembly の順で渡すと画像を生成する。
+
+追記: コンパクトなRev Cでは筐体幅238.90 mm、奥行86.50 mmへ更新し、XIAOと電池をPCB下段へ配置した。中心位置の結論と端子穴の干渉は変わらない。今回の筐体での保守的なスイッチ本体と内壁の余裕は2.575 mm。更新後の数値は compact-assembly-results.json、配置は compact-preview.png。

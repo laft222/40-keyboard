@@ -5,14 +5,14 @@ from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 ROOT = Path(__file__).resolve().parent
-OUTLINE = (-3, -24, 231.6, 82.2)
-MOUNTS = ((3.5, -18), (225.1, -18), (3.5, 78), (225.1, 78))
+OUTLINE = (-1, -1, 229.6, 77.2)
+MOUNTS = ((7.5, 2.75), (221.1, 2.75), (7.5, 73.45), (216.35, 73.45))
 ZONES = (
-    (103, -24, 23, 24, "XIAO / USB-C", "#66d4f2"),
-    (100, -6, 29, 6, "RF reserve*", "#ffa970"),
-    (153, -22.5, 54, 34, "LiPo bay*", "#f6d176"),
-    (76, -14, 14, 9, "Service reset", "#dcf8c6"),
+    (105.4, -1, 17.8, 21, "XIAO underside*", "#66d4f2"),
+    (104.4, 14, 19.8, 6, "RF reserve*", "#ffa970"),
+    (153, 20, 54, 34, "LiPo underside*", "#f6d176"),
 )
+
 
 
 def rect(x, y, w, h, fill, extra=""):
@@ -32,8 +32,8 @@ def main():
         switches = list(csv.DictReader(file))
     x0, y0, x1, y1 = OUTLINE
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="740" viewBox="-15 -45 260 153"><rect x="-15" y="-45" width="260" height="153" fill="#101b22"/><g font-family="DejaVu Sans,sans-serif">']
-    svg += [label(-3, -34, "44-key PCB / Rev A placement study", 6),
-            label(-3, -28, "234.6 × 106.2 mm envelope · rear USB-C · 2 copper layers proposed", 3.2),
+    svg += [label(-3, -34, "44-key PCB / compact placement study", 6),
+            label(-3, -28, "230.6 × 78.2 mm PCB · XIAO and LiPo below the key field", 3.2),
             rect(x0, y0, x1 - x0, y1 - y0, "#173f37", 'rx="2" stroke="#80c6ac" stroke-width="0.4"')]
     pcb = (ROOT / "switch-layout-draft.kicad_pcb").read_text(encoding="utf-8").rstrip()
     pcb = pcb[:-1].replace('(44 "Edge.Cuts" user)', '(41 "Cmts.User" user "User.Comments") (44 "Edge.Cuts" user)')
@@ -63,7 +63,10 @@ def main():
                 label(x - w/2 + 1.7, y + 6.6, sw["ref"], 2.2, "#9dbbbb")]
         if sw["key"] in {"Space", "Fn1"}:
             svg.append(label(x + 2, y + 6.6, "2u stab", 2.3, "#f6d176"))
-    svg.append(rect(153, -22.5, 54, 34, "none", 'stroke="#f6d176" stroke-width="0.4" stroke-dasharray="1.2,0.8"'))
+    for x, y, w, h, name, color in ZONES:
+        svg.append(rect(x, y, w, h, "none", f'stroke="{color}" stroke-width="0.55" stroke-dasharray="1.2,0.8"'))
+    svg += [label(101.5, -5, "XIAO below", 2.7, "#66d4f2"),
+            label(161, 57, "LiPo below", 2.7, "#f6d176")]
     svg += [label(-3, 89, "Gold dots = switch centers   |   White circles = M2 mount candidates", 3),
             label(-3, 94, "* RF and battery allocation are provisional. Battery is below the PCB.", 3),
             label(-3, 99, "Placement drawing only. No copper, holes or fabrication outline released.", 3), "</g></svg>"]

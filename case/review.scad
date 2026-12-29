@@ -1,8 +1,8 @@
 // Flat one-piece enclosure concept. Coordinates follow switch-centers.csv (mm).
 // Provisional PCB stack, connector and hardware dimensions.
 $fn = 48;
-pcb_min = [-3, -24];
-pcb_max = [231.6, 82.2];
+pcb_min = [-1, -1];
+pcb_max = [229.6, 77.2];
 fit = 0.55;
 wall = 3.6;
 floor = 3.4;
@@ -11,7 +11,7 @@ pcb_thickness = 1.6;
 lip = 22;
 chamfer = 1.10;
 corner = 4.6;
-mounts = [[3.5,-18],[225.1,-18],[3.5,78],[225.1,78]];
+mounts = [[7.5,2.75],[221.1,2.75],[7.5,73.45],[216.35,73.45]];
 washer_compressed = 0.45;
 collar_diameter = 4.2;
 insert_bore = 3.2;
@@ -20,8 +20,8 @@ boss_diameter = 7;
 boss_root_diameter = 9;
 boss_root_height = 1.3;
 
-usb_x = 114.5;
-usb_z = 16.2;
+usb_x = 114.3;
+usb_z = 7.8;
 usb_window = [10, 4.8];
 usb_boot_window = [16, 7.8];
 usb_wall_web = 0.9;
@@ -29,8 +29,14 @@ usb_face_overhang = 0.65;  // Required location target, not a verified PCB measu
 plug_reach_study = 6.65;
 min_usb_engagement = 5.5;
 
-battery_xy = [153,-22.5];
+battery_xy = [153,20];
 battery_wh = [54,34];
+battery_z = 3.9;
+battery_height = 5.5;
+xiao_wh = [17.8,21];
+xiao_z = 5.1;
+xiao_height = 4.5;  // Review envelope, includes module and onboard USB.
+xiao_xy = [usb_x-xiao_wh[0]/2,pcb_min[1]];
 
 inside_lo = [for (d = [0:1]) pcb_min[d]-fit];
 inside_hi = [for (d = [0:1]) pcb_max[d]+fit];
@@ -102,6 +108,8 @@ module case_study() {
     assert(usb_recess >= 0 && nominal_engagement >= min_usb_engagement);
     assert(lip-chamfer-(usb_z+usb_boot_window[1]/2) >= 0.7);
     assert(usb_z-usb_boot_window[1]/2 > floor);
+    assert(xiao_z >= floor && xiao_z+xiao_height < pcb_under);
+    assert(battery_z >= floor && battery_z+battery_height < pcb_under);
     assert(insert_bore < collar_diameter && collar_diameter < boss_diameter);
     assert(pcb_under-insert_depth > floor);
     union() {
@@ -116,8 +124,10 @@ if (show_interfaces) {
     // Non-solid guides are excluded from STL export.
     %translate([pcb_min[0],pcb_min[1],pcb_under])
         cube([pcb_max[0]-pcb_min[0],pcb_max[1]-pcb_min[1],pcb_thickness]);
-    %translate([battery_xy[0],battery_xy[1],floor+0.5])
-        cube([battery_wh[0],battery_wh[1],5.5]);
+    %translate([battery_xy[0],battery_xy[1],battery_z])
+        cube([battery_wh[0],battery_wh[1],battery_height]);
+    %translate([xiao_xy[0],xiao_xy[1],xiao_z])
+        cube([xiao_wh[0],xiao_wh[1],xiao_height]);
 }
 
 echo(case_width=outside_hi[0]-outside_lo[0], case_depth=outside_hi[1]-outside_lo[1],

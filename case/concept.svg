@@ -1,32 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="635" viewBox="0 0 1150 635" role="img" aria-label="Choc V2 case concept, top and side views">
-<rect width="1150" height="635" fill="#eef2f3"/>
-<g font-family="DejaVu Sans, sans-serif" fill="#22333b">
-<text x="48" y="50" font-size="28" font-weight="bold">Choc V2 · case concept</text>
-<text x="48" y="82" font-size="15">0° typing angle · chamfered high rim · dimensions provisional</text>
-<text x="48" y="127" font-size="17" font-weight="bold">Top view</text>
-<rect x="48" y="148" width="602.25" height="281.25" rx="8" fill="#51636d"/>
-<rect x="54.5" y="154.5" width="589.25" height="268.25" rx="4" fill="#d0dce0" stroke="#334852" stroke-width="2"/>
-<rect x="55.9" y="155.9" width="586.5" height="265.5" fill="none" stroke="#5a7783" stroke-dasharray="6 4"/>
-<rect x="63.4" y="215.9" width="571.5" height="190.5" fill="#a8c9c6" stroke="#45746d" stroke-width="1.5"/>
-<rect x="330" y="148" width="40" height="7" fill="#eef2f3"/>
-<rect x="445.9" y="170.9" width="135" height="85" rx="2" fill="#efd195" fill-opacity=".8" stroke="#894f17" stroke-dasharray="5 3"/>
-<circle cx="72" cy="415" r="6" fill="#688593"/><circle cx="627" cy="415" r="6" fill="#688593"/>
-<circle cx="72" cy="171" r="6" fill="#688593"/><circle cx="627" cy="171" r="6" fill="#688593"/>
-<text x="77" y="306" font-size="19">44-key area</text>
-<text x="478" y="194" font-size="13">LiPo below PCB</text>
-<text x="721" y="169" font-size="17" font-weight="bold">Case envelope</text>
-<text x="721" y="204" font-size="28">242.9 × 114.5 mm</text>
-<text x="721" y="247" font-size="15">USB-C at rear center</text>
-<text x="721" y="276" font-size="15">Four provisional M2 supports</text>
-<text x="721" y="305" font-size="15">3.4 mm floor · 3.6 mm wall</text>
-<text x="721" y="334" font-size="15">1.1 mm outer chamfer</text>
-<text x="48" y="476" font-size="17" font-weight="bold">Right side · front at left</text>
-<line x1="49" y1="599" x2="650" y2="599" stroke="#85959c"/>
-<path d="M65 586 L65 521 L70 515 L620 515 L626 521 L626 586 Z" fill="#51636d"/>
-<path d="M65 586 L626 586 L626 599 L65 599 Z" fill="#304854"/>
-
-<line x1="66" y1="570" x2="625" y2="570" stroke="#bde2cf" stroke-width="2" stroke-dasharray="7 5"/>
-<text x="721" y="517" font-size="15">Uniform, flat floor</text>
-<text x="721" y="546" font-size="15">0° · no separate feet</text>
-<text x="721" y="575" font-size="15">Keycap and connector fit pending</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-label="Compact Choc V2 case concept, bottom bay and side views">
+<rect width="1120" height="620" fill="#eef3f5"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#20323b">
+<text x="44" y="48" font-size="29" font-weight="bold">Choc V2 · compact case</text>
+<text x="44" y="77" font-size="15">238.90 × 86.50 × 22.00 mm · 0° · lower electronics bay</text>
+<text x="44" y="118" font-size="17" font-weight="bold">Plan · electronics below the PCB</text>
+<rect x="44" y="135" width="597.25" height="216.25" rx="11.5" fill="#52616a"/>
+<rect x="53" y="144" width="579.25" height="198.25" rx="2.5" fill="#d7e1e1"/>
+<rect x="54.38" y="145.38" width="576.5" height="195.5" fill="none" stroke="#52777a" stroke-dasharray="5 3"/>
+<rect x="56.88" y="147.88" width="571.5" height="190.5" fill="#c8d9d8" fill-opacity=".7" stroke="#789497" stroke-width="1"/>
+<rect x="320.38" y="145.38" width="44.5" height="52.5" rx="2" fill="#61a9d9" stroke="#286588"/>
+<rect x="331.38" y="143.75" width="22.5" height="2.5" fill="#f4f6f7" stroke="#52616a"/>
+<rect x="439.38" y="197.88" width="135" height="85" rx="4" fill="#edc672" stroke="#9c702f"/>
+<circle cx="75.63" cy="154.75" r="5" fill="#798f97"/><circle cx="609.63" cy="154.75" r="5" fill="#798f97"/>
+<circle cx="75.63" cy="331.5" r="5" fill="#798f97"/><circle cx="597.75" cy="331.5" r="5" fill="#798f97"/>
+<text x="324" y="175" font-size="10">XIAO</text><text x="482" y="248" font-size="17">LiPo</text>
+<text x="707" y="152" font-size="17" font-weight="bold">Component envelopes</text>
+<text x="707" y="188" font-size="14">Blue: XIAO with rear USB-C</text>
+<text x="707" y="219" font-size="14">Gold: LiPo, 54 × 34 mm study</text>
+<text x="707" y="250" font-size="14">Dashed: PCB outline</text>
+<text x="707" y="281" font-size="14">Four M2 support locations</text>
+<text x="44" y="409" font-size="17" font-weight="bold">Side section · rear at left</text>
+<path d="M44 571 V464 H61 V554 H460 V464 H477 V571Z" fill="#52616a"/>
+<rect x="61" y="507" width="399" height="8" fill="#159484"/>
+<rect x="62" y="531" width="105" height="22.5" fill="#61a9d9"/>
+<rect x="61" y="531" width="2" height="22.5" fill="#f4f6f7"/>
+<rect x="170" y="526.5" width="170" height="27.5" fill="#edc672"/>
+<text x="707" y="466" font-size="17" font-weight="bold">Stack-height review</text>
+<text x="707" y="503" font-size="14">PCB underside: 12.8 mm above case base</text>
+<text x="707" y="535" font-size="14">XIAO and cell heights are provisional</text>
+<text x="707" y="567" font-size="14">Section combines components at different X</text>
 </g></svg>

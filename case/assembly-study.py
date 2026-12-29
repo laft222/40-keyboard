@@ -86,7 +86,11 @@ def main():
     plate_fit_volume = round(common(best_switch, plate_local), 4)
     # A conservative rectangular interior with its rounded corners excluded.
     gap = field("fit")
-    inner = (-3-gap+1, -24-gap+1, 231.6+gap-1, 82.2+gap-1)
+    low = re.search(r"^pcb_min = \[([^]]+)\];", SCAD, re.M)[1]
+    high = re.search(r"^pcb_max = \[([^]]+)\];", SCAD, re.M)[1]
+    xmin, ymin = map(float, low.split(","))
+    xmax, ymax = map(float, high.split(","))
+    inner = (xmin-gap+1, ymin-gap+1, xmax+gap-1, ymax+gap-1)
     bb = assembled.BoundingBox()
     gaps = []
     for row in rows:
