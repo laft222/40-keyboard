@@ -1,4 +1,6 @@
-# 40%キーボード Rev A 設計メモ
+# 40%キーボード 設計メモ（Rev A〜C 履歴・Rev E 更新要約）
+
+> **現在の正本仕様は Rev E です。** 本書は Rev A〜C の検討経緯を残した設計履歴メモです。最新の製造準備状況・寸法・監査結果は [README.md](README.md)、[PROJECT-STATUS.md](PROJECT-STATUS.md)、[DESIGN-REVIEW.md](DESIGN-REVIEW.md)、[case/REQUIREMENTS.md](case/REQUIREMENTS.md)、[case/SLA-AUDIT.md](case/SLA-AUDIT.md) を参照してください。
 
 ## Step 1の設計下書き
 
@@ -88,3 +90,10 @@
 ## Rev C 筐体との取り合い
 
 PCB外形を230.60 × 78.20 mmへ変更。スイッチ・プレート中心は共通のまま。XIAOとLiPoをキーの下の段へ置き、背面部品用の延長を削除。方式別の機構詳細、ボス座への取付穴、モジュール接続や電波条件は case/REQUIREMENTS.md に従う。前回監査のChocの非対称穴の反転は、この外形変更だけでは解消しない。
+
+## Rev D / Rev E での解消・確定事項（現行）
+
+- **底面リセット穴の廃止**: Rev B 時点では残していた底面リセット穴を Rev C 以降で完全廃止し、外部開口は背面 USB-C の 1 箇所のみとした。復旧時はケースを開けて XIAO 本体を操作する。
+- **Choc V2 非対称穴の修正（Rev D）**: `hybrid-board.py` の Choc 側端子・補助ピン穴を上面視に合わせて反転修正し、2u（Space / Fn1）を 90° 回転配置することで、PG1353 参考 STEP 全 44 箇所の B-Rep 共通体積 0.0000 mm³ を達成した（[case/ASSEMBLY-REVIEW.md](case/ASSEMBLY-REVIEW.md)）。
+- **2 層配線・ネットリスト照合完了（Rev D）**: `hybrid-route-review.kicad_pcb` で全 191 端子・59 ネットの配線と KiCad 9 ERC/DRC 0 件を完了した（[DESIGN-REVIEW.md](DESIGN-REVIEW.md)）。
+- **SLA 薄肉・塗装後嵌合・M2 公差対策（Rev E）**: JLC3DP 9600 Resin 監査で検出した薄肉（USB-C 縁・ボスカラー・XIAO レール）と塗装後嵌合不足を `case/review.scad`（素地 239.30 × 86.90 × 21.80 mm、塗装後公称 239.50 × 87.10 × 22.00 mm）および PCB の M2 長穴化（2.80 × 2.30 mm）で解消し、2D マスキング図面 `case/masking-and-hanger-drawing.svg` と検証スクリプト `verify-design.py` を整備した（[case/SLA-AUDIT.md](case/SLA-AUDIT.md)）。

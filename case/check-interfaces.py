@@ -59,7 +59,7 @@ def main():
     r = scalar("boss_diameter")/2
     mounts = [box(x-r, y-r, 2*r, 2*r) for x, y in zip(mount_xy[::2], mount_xy[1::2])]
     assert all(not overlaps(battery, mount) for mount in mounts)
-    # Some boss roots blend into the case wall. The actual 2.2 mm drill,
+    # Some boss roots blend into the case wall. The actual 2.8 x 2.3 mm M2 slot,
     # rather than the boss diameter, must fit inside the PCB outline.
     assert all(min(x-low[0], y-low[1], high[0]-x, high[1]-y) >= 1.35
                for x,y in zip(mount_xy[::2],mount_xy[1::2]))

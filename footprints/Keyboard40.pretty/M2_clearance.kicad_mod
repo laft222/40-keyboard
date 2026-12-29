@@ -51,10 +51,10 @@
 		)
 	)
 	(attr smd)
-	(pad "" np_thru_hole circle
+	(pad "" np_thru_hole oval
 		(at 0 0)
-		(size 2.2 2.2)
-		(drill 2.2)
+		(size 2.8 2.3)
+		(drill oval 2.8 2.3)
 		(layers "*.Cu" "*.Mask")
 		(uuid "e5bfe278-2394-57b6-8598-852186e8bc7a")
 	)
