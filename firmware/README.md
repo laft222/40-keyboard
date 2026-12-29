@@ -30,3 +30,5 @@ BLEのWindowsとmacOS操作は同じ5プロファイルを使う。ホストご�
 USB判別モジュールの候補も確認した。cormoran版は専用ZMKフォークを要求し、判定閾値は実測キャプチャで検証されていない。rafaelromao版はWindowsの明示判定が未実装。初号機への採用条件は、標準Studioの動作と実際のWindows／macOS端末での接続検証。USBの手動切替は現行キーマップで使用できる構成とした。
 
 [cormoran版](https://github.com/cormoran/zmk-feature-os-detection) · [rafaelromao版](https://github.com/rafaelromao/zmk-os-detection)
+
+最終レビュー版のUF2は `outputs/keyboard40/Keyboard40_test.uf2`。Zephyr 3.5.0／Zephyr SDK 0.16.4でビルドし、nRF52840用UF2ファミリー、開始アドレス0x27000、821ブロックを検査した。USB、BLE 5プロファイル、ZMK Studio、GPIOマトリクスがビルドで有効。設定データはnRF52840内部フラッシュに保存する。SHA-256は `ab3ff4d0fc39d0e1c968637b217e57d0365350322d3dd06343dcf720d07dcd69`。実機動作は試作時に確認する。

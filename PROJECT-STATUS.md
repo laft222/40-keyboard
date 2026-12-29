@@ -25,5 +25,5 @@
 
 - `hybrid-route-review.kicad_pcb`、`matrix-study.kicad_sch`、`plate-fit-study.kicad_pcb` はKiCad 9のレビュー図面。製造用データはゲート通過後に出力する。
 - `case/review.scad` は一体ケースの設計ソース。外装と配線の確認画像を保存。
-- `config/` と `firmware/` はZMK用。Fn層、OS別レイヤー、BLEスロット切替、Studio用設定を格納。USB OS自動判定とUSB/BLEの実機動作は検証項目。
+- `config/` と `firmware/` はZMK用。Fn層、OS別レイヤー、BLEスロット切替、Studio用設定を格納し、XIAOターゲットのUF2をコンパイルした。USB OS自動判定は未実装。USB/BLEの実機動作は試作時に確認する。
 - `procurement/` は発注数量と見積もり比較。SPINE同型電池に置き換えた試算は¥20,044。JLCPCB追加送料が¥0なら¥19,044。
