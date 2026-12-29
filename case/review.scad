@@ -29,7 +29,6 @@ usb_face_overhang = 0.65;  // Required location target, not a verified PCB measu
 plug_reach_study = 6.65;
 min_usb_engagement = 5.5;
 
-reset_xy = [83, -9.5];
 battery_xy = [153,-22.5];
 battery_wh = [54,34];
 
@@ -77,10 +76,7 @@ module tray() {
         // The boot pocket and plug throat share a centerline and form one opening.
         rear_passage(usb_boot_window, 1.35, outside_lo[1]-eps, usb_boot_stop_y);
         rear_passage(usb_window, 1, usb_boot_stop_y-eps, inside_lo[1]+eps);
-        translate([reset_xy[0],reset_xy[1],-eps]) {
-            cylinder(h=floor+2*eps,d=3.2);
-            cylinder(h=0.85,d1=4.8,d2=3.2);
-        }
+
     }
 }
 

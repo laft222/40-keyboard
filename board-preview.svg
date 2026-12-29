@@ -9,7 +9,7 @@
 <rect x="153" y="-22.5" width="54" height="34" fill="#f6d176" rx="0.75" opacity="0.82"/>
 <text x="154" y="-18.5" font-size="2.5" fill="#102425">LiPo bay*</text>
 <rect x="76" y="-14" width="14" height="9" fill="#dcf8c6" rx="0.75" opacity="0.82"/>
-<text x="77" y="-10" font-size="2.5" fill="#102425">Reset</text>
+<text x="77" y="-10" font-size="2.5" fill="#102425">Service reset</text>
 <circle cx="3.5" cy="-18" r="1.1" fill="#101b22" stroke="#eef3e1" stroke-width="0.35"/>
 <circle cx="225.1" cy="-18" r="1.1" fill="#101b22" stroke="#eef3e1" stroke-width="0.35"/>
 <circle cx="3.5" cy="78" r="1.1" fill="#101b22" stroke="#eef3e1" stroke-width="0.35"/>

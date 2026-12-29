@@ -30,9 +30,9 @@ hi = tuple(max(v[i] for v in vertices) for i in range(3))
 assert abs(lo[2]) < 1e-4 and abs(hi[2] - 22) < 1e-4
 
 
-def rear_crossings(x, z):
+def rear_crossings(x, z, source=triangles):
     hits = []
-    for a, b, c in triangles:
+    for a, b, c in source:
         ux, uz = b[0]-a[0], b[2]-a[2]
         vx, vz = c[0]-a[0], c[2]-a[2]
         det = ux*vz-uz*vx
@@ -58,5 +58,10 @@ for x in (108.4, 120.6):
     walls = rear_crossings(x, 16.21)
     assert walls and abs(walls[0]+25.45) < 1e-3, walls
 assert rear_crossings(114.53, 20.6)
-print(f"{len(triangles)} triangles, one closed shell, rear USB throat/pocket and former switch area verified.")
+# Reuse the ray test with axes remapped and a local ray to verify that the
+# previously drilled reset point now has a solid bottom face.
+floor_triangles = [tuple((x, z-30.0, y) for x, y, z in t) for t in triangles]
+floor_hits = rear_crossings(83.03, -9.48, floor_triangles)
+assert floor_hits and abs(floor_hits[0]+30.0) < 1e-3, floor_hits
+print(f"{len(triangles)} triangles, one closed shell, rear USB throat and pocket, former switch area, and flat bottom verified.")
 print(f"Bounds: {tuple(round(hi[i]-lo[i], 2) for i in range(3))} mm")

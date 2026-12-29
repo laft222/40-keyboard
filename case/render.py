@@ -1,18 +1,43 @@
 """Render the actual enclosure mesh in two views with Blender in background mode."""
 from pathlib import Path
+import csv
+import json
 import sys
 
 import bpy
 from mathutils import Vector
 
-mesh_path, output = map(Path, sys.argv[sys.argv.index("--") + 1:])
+args = sys.argv[sys.argv.index("--") + 1:]
+mesh_path, output = map(Path, args[:2])
+assembly = len(args) > 2 and args[2] == "assembly"
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete(use_global=False)
-bpy.ops.wm.stl_import(filepath=str(mesh_path))
-tray = bpy.context.object
-material = bpy.data.materials.new("Neutral model material")
-material.diffuse_color = (0.31, 0.39, 0.44, 1)
-tray.data.materials.append(material)
+
+
+def load_mesh(path, name, color):
+    bpy.ops.wm.stl_import(filepath=str(path))
+    obj = bpy.context.object
+    obj.name = name
+    material = bpy.data.materials.new(name)
+    material.diffuse_color = (*color, 1)
+    obj.data.materials.append(material)
+    return obj
+
+
+tray = load_mesh(mesh_path, "Enclosure", (0.31, 0.39, 0.44))
+if assembly:
+    folder = mesh_path.parent
+    pcb = load_mesh(folder / "pcb-positioned.stl", "PCB", (0.06, 0.37, 0.31))
+    plate = load_mesh(folder / "plate-positioned.stl", "FR-4 plate", (0.48, 0.61, 0.53))
+    sample = load_mesh(folder / "switch-oriented.stl", "PG1353", (0.62, 0.29, 0.13))
+    switch_z = json.loads((folder / "results.json").read_text())["switch_origin_z_mm"]
+    with (Path(__file__).resolve().parents[1] / "switch-centers.csv").open() as table:
+        for key in csv.DictReader(table):
+            switch = sample.copy()
+            bpy.context.collection.objects.link(switch)
+            switch.name = key["ref"]
+            switch.location = (float(key["x_mm"]), float(key["y_mm"]), switch_z)
+    bpy.data.objects.remove(sample, do_unlink=True)
 
 scene = bpy.context.scene
 scene.render.engine = "BLENDER_WORKBENCH"
@@ -25,9 +50,9 @@ shading = scene.display.shading
 shading.light = "STUDIO"
 shading.studio_light = "paint.sl"
 shading.color_type = "MATERIAL"
-shading.show_cavity = True
+shading.show_cavity = not assembly
 shading.cavity_type = "BOTH"
-shading.show_shadows = True
+shading.show_shadows = not assembly
 shading.show_specular_highlight = True
 shading.background_type = "WORLD"
 scene.world.color = (0.90, 0.93, 0.95)
@@ -40,11 +65,23 @@ camera.data.clip_end = 1500
 scene.camera = camera
 target = Vector((114.3, 29.1, 10.5))
 output.mkdir(parents=True, exist_ok=True)
-for name, direction, scale in (
+views = (
     ("rear", (-125, -280, 250), 287),
     ("front", (108, 330, 190), 284),
     ("rear-straight", (0, -400, 56), 265),
-):
+)
+if assembly:
+    views = (
+        ("assembled", (110, 240, 305), 295),
+        ("exploded", (115, -320, 260), 325),
+    )
+for name, direction, scale in views:
+    if name == "exploded":
+        pcb.location.z += 23
+        plate.location.z += 40
+        for switch in [obj for obj in bpy.context.scene.objects if obj.name.startswith("SW")]:
+            switch.location.z += 62
+        target.z = 36
     camera.location = target + Vector(direction)
     camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.ortho_scale = scale
