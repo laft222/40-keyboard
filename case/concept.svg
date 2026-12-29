@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="635" viewBox="0 0 1150 635" role="img" aria-label="Choc V2 case concept, top and side views">
+<rect width="1150" height="635" fill="#eef2f3"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#22333b">
+<text x="48" y="50" font-size="28" font-weight="bold">Choc V2 · case concept</text>
+<text x="48" y="82" font-size="15">5° typing angle · chamfered high rim · dimensions provisional</text>
+<text x="48" y="127" font-size="17" font-weight="bold">Top view</text>
+<rect x="48" y="148" width="602.25" height="281.25" rx="8" fill="#51636d"/>
+<rect x="54.5" y="154.5" width="589.25" height="268.25" rx="4" fill="#d0dce0" stroke="#334852" stroke-width="2"/>
+<rect x="55.9" y="155.9" width="586.5" height="265.5" fill="none" stroke="#5a7783" stroke-dasharray="6 4"/>
+<rect x="63.4" y="215.9" width="571.5" height="190.5" fill="#a8c9c6" stroke="#45746d" stroke-width="1.5"/>
+<rect x="330" y="148" width="40" height="7" fill="#eef2f3"/>
+<rect x="445.9" y="170.9" width="135" height="85" rx="2" fill="#efd195" fill-opacity=".8" stroke="#894f17" stroke-dasharray="5 3"/>
+<circle cx="72" cy="415" r="6" fill="#688593"/><circle cx="627" cy="415" r="6" fill="#688593"/>
+<circle cx="72" cy="171" r="6" fill="#688593"/><circle cx="627" cy="171" r="6" fill="#688593"/>
+<text x="77" y="306" font-size="19">44-key area</text>
+<text x="478" y="194" font-size="13">LiPo below PCB</text>
+<text x="721" y="169" font-size="17" font-weight="bold">Case envelope</text>
+<text x="721" y="204" font-size="28">240.9 × 112.5 mm</text>
+<text x="721" y="247" font-size="15">USB-C at rear center</text>
+<text x="721" y="276" font-size="15">Four provisional M2 supports</text>
+<text x="721" y="305" font-size="15">2.6 mm nominal floor and wall</text>
+<text x="721" y="334" font-size="15">0.8 mm outer chamfer</text>
+<text x="48" y="476" font-size="17" font-weight="bold">Right side · front at left</text>
+<line x1="49" y1="599" x2="650" y2="599" stroke="#85959c"/>
+<path d="M65 580 L65 521 L70 515 L620 467 L626 472 L626 531 Z" fill="#51636d"/>
+<path d="M65 580 L626 531 L626 544 L65 593 Z" fill="#304854"/>
+<path d="M100 590 L118 588 L118 599 L100 599 Z M572 549 L593 547 L593 599 L572 599 Z" fill="#304854"/>
+<line x1="66" y1="566" x2="625" y2="517" stroke="#bde2cf" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="721" y="517" font-size="15">Uniform floor, raised rear feet</text>
+<text x="721" y="546" font-size="15">5° over the case depth ≈ 9.8 mm</text>
+<text x="721" y="575" font-size="15">Keycap and connector fit pending</text>
+</g></svg>
