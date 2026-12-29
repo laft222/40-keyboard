@@ -43,3 +43,14 @@
 
 - [SPINE Rev1.5b 製造BOM](https://github.com/laft222/spine-hardware/tree/main/order_ready/Rev1.5b/01_JLCPCB_PCBA)
 - [SPINE Rev1.5b 調達台帳](https://github.com/laft222/spine-hardware/blob/main/procurement/SPINE_Rev15b_Procurement_and_Subsidy_Ledger.xlsx)
+
+## Rev A 配置検討 2
+
+`board-placement-study.kicad_pcb` のコメントレイヤーに、キー基準でX=-3〜231.60 mm、Y=-24〜82.20 mmの基板包絡と、XIAO、電池、電源、リセット、4箇所のM2支持点の候補を追加した。キー領域に対して後方を24 mm延ばす案で、234.60 × 106.20 mmは初期包絡。筐体外寸と製造外形は後方スペースを切り詰められるか確認してから決める。
+
+- USB-Cは後方中央。XIAOの実装面高さと開口位置をメーカーの寸法図で合わせる。電池は右後方のPCB下に54 × 34 mmの平面枠を取り、前端がRow 1に掛かる。ソケット・はんだ山、固定材、リード曲げ、PCMを含む高さは未検証。セルをソケット裏に直接接触させる配置は不可とする。
+- RFの表示はアンテナ側に割り当てる検討領域。認証条件とメーカー資料でアンテナの位置・向き・銅箔／金属離隔を確定し、全層キープアウトに反映するまで表示寸法を設計ルールに使わない。
+- 4箇所の外周支持点を候補にする。PCBのたわみ、支持点とUSB軸、ワッシャー圧縮、ハンダ突起と電池間を確認し、追加の支持点が必要なら中央付近で2uスタビと交差しない位置を比較する。画像の白丸は穴加工の指示ではない。
+- マトリクスは物理4行を左右に分けた8グループを論理列（C0〜C7）、各グループ内の左からの順番を論理行（R0〜R5）とする。44交点を重複なく割り当て、未使用は4交点。キー入力の割当はCSVを正とする。端子候補はR0〜R5 = D0〜D5、C0〜C7 = D6〜D13。D11〜D13は底面パッドから引き出すため、キャリアの開口・はんだ付け・検査性を先に詰める。
+- ダイオードはスイッチと各列の間に直列に入れ、行から列へ導通する向きを候補とする。電源はPCM付きLiPoの正極側にスライドスイッチを直列配置する案。OFF時はセルが分離され充電経路も開く。USB単体動作と、ONでのUSB挿抜・充電・復旧を実機で検証する。
+- 生成順は `python3 layout.py`、`python3 board-preview.py`。PNGは `inkscape board-preview.svg --export-filename=board-preview.png` で更新する。

@@ -27,13 +27,17 @@ def main():
     drawings = []
     for row_index, row in enumerate(ROWS):
         x = Decimal(0)
+        half_slots = [0, 0]
         for key, width in row:
             units = Decimal(width)
             ref = f"SW{len(records) + 1}"
             mx = (x + units / 2) * PITCH
             my = (Decimal(row_index) + Decimal("0.5")) * PITCH
-            slot = len(records)
-            records.append((ref, key, row_index + 1, width, mx, my, slot // 8, slot % 8))
+            half = int(mx >= 6 * PITCH)
+            matrix_row = half_slots[half]
+            matrix_col = 2 * row_index + half
+            half_slots[half] += 1
+            records.append((ref, key, row_index + 1, width, mx, my, matrix_row, matrix_col))
             # Offset the drawing on the canvas. CSV remains relative to the key field.
             dx, dy = mx + 20, my + 20
             left = x * PITCH + 20
@@ -50,6 +54,7 @@ def main():
                 )
             x += units
         assert x == 12
+        assert max(half_slots) <= 6
     assert len(records) == 44
     assert len({record[-2:] for record in records}) == 44
     assert next(r[4] for r in records if r[1] == "Up") == next(r[4] for r in records if r[1] == "Down")
