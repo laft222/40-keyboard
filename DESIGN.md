@@ -54,3 +54,12 @@
 - マトリクスは物理4行を左右に分けた8グループを論理列（C0〜C7）、各グループ内の左からの順番を論理行（R0〜R5）とする。44交点を重複なく割り当て、未使用は4交点。キー入力の割当はCSVを正とする。端子候補はR0〜R5 = D0〜D5、C0〜C7 = D6〜D13。D11〜D13は底面パッドから引き出すため、キャリアの開口・はんだ付け・検査性を先に詰める。
 - ダイオードはスイッチと各列の間に直列に入れ、行から列へ導通する向きを候補とする。電源はPCM付きLiPoの正極側にスライドスイッチを直列配置する案。OFF時はセルが分離され充電経路も開く。USB単体動作と、ONでのUSB挿抜・充電・復旧を実機で検証する。
 - 生成順は `python3 layout.py`、`python3 board-preview.py`。PNGは `inkscape board-preview.svg --export-filename=board-preview.png` で更新する。
+
+## 公開設計を参考にしたPCB・プレート検討
+
+[ErgogenのChoc V2形状](https://github.com/ergogen/ergogen/blob/master/src/outlines/choc_v2.js)を参照し、キー中心を原点とする部品外形と、PCB・プレートに共通の座標を採用した。[Corne Chocolate v4のビルドガイド](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_jp.md)では1.6 mm FR-4プレートとPCBを別に扱い、先にプレートへスイッチを取り付ける。今回もプレートへの嵌合、PCBへの挿入、筐体への収まりの順に検証する。[CorneのChocホットスワップ実装例](https://github.com/foostan/crkbd/blob/main/pcbs/common/kbd/kicad-footprints/kbd.pretty/keyswitch_choc12_hotswap_1u.kicad_mod)と[MarbastlibのChoc V2用CPG135001S30参考寸法](https://github.com/ebastler/marbastlib/blob/main/footprints/marbastlib-xp-choc.pretty/SW_choc_v2_HS_CPG135001S30_1u.kicad_mod)には、穴位置・ランド寸法に差がある。そのため実装図は最終採用品の図面を優先する。
+
+- `matrix-study.kicad_sch` は44個のスイッチと44個の直列ダイオード。KiCad 9からXMLネットリストを出し、88部品、58ネット、全44個の行・列・アノード・カソード接続をCSVと照合した。マトリクス外の電源、XIAO、リセット、復旧端子は回路図に未追加。B5819Wは候補。基板電気設計のERC/DRCは別途実施する。
+- `pcb-footprint-study.kicad_pcb` は44キーに参考ソケットの穴とランドの包絡、ダイオードの配置余地を重ねた配置レビュー用。寸法はMarbastlibの公開参考値で、穴とランドはすべて描画。メーカー図面と現物で端子・位置決め突起を照合した後に電気フットプリントを確定する。
+- `plate-fit-study.kicad_pcb` は試着用の形状検討。FR-4 1.6 mmを第一候補とし、230.60 × 78.20 mm、14.10 mm角、内隅R0.60、44開口を仮定した。14.10 mmは試着寸法で、調達するスイッチの公差やJLCPCB標準ルータ径を裏づける値ではない。端材または小型クーポンで14.00／14.10／14.20 mmと1.2／1.6 mmの保持力を比較し、ルータ径で内隅が収まらなければ角逃げの要否を決める。プレートのKiCad DRCは0件、形状チェックは44開口の重複なし。2uのスタビ逃げ、固定・抜け止め形状、打鍵時の干渉は未確定。プレビューの破線は逃げ位置を示す目印。
+- 再生成は `python3 layout.py`、`python3 board-preview.py` に続けて、`python3 electrical-study.py`、`python3 pcb-footprint-study.py`、`python3 plate-study.py` を実行する。いずれも発注用パッケージとは別に扱う。
