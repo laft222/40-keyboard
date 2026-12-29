@@ -30,7 +30,7 @@ min_usb_engagement = 5.5;
 power_x = 219;
 power_z = 8.5;
 reset_xy = [83, -9.5];
-battery_xy = [153,-18];
+battery_xy = [153,-22.5];
 battery_wh = [54,34];
 
 inside_lo = [for (d = [0:1]) pcb_min[d]-fit];
