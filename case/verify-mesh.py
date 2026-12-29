@@ -27,7 +27,7 @@ assert len(seen) == len(neighbors)
 assert all(count == 2 for count in edges.values())
 lo = tuple(min(v[i] for v in vertices) for i in range(3))
 hi = tuple(max(v[i] for v in vertices) for i in range(3))
-assert abs(lo[2]) < 1e-4 and abs(hi[2] - 22) < 1e-4
+assert abs(lo[2]) < 1e-4 and abs(hi[2] - 21.8) < 1e-4
 
 
 def rear_crossings(x, z, source=triangles, limit=None):
@@ -54,16 +54,20 @@ for x in (24.27, 204.83, 219.11):
     for z in (8.51, 16.21):
         walls = rear_crossings(x, z)
         assert walls and abs(walls[0]-lo[1]) < 1e-3, (x,z,walls)
-# Single through-slot, stepped pocket to either side, and a continuous rim above it.
+# At slot center the rear wall is absent. The perimeter test also rejects a
+# second, large visible pocket outside the USB-C outline.
 assert not rear_crossings(114.33, 7.83)
-for x in (108.2, 120.4):
-    walls = rear_crossings(x, 7.81)
-    assert walls and abs(walls[0]-(lo[1]+2.7)) < 1e-3, walls
-assert rear_crossings(114.33, 12.5)
+for x in (108.2, 120.6):
+    wall = rear_crossings(x, 7.81)
+    assert wall and abs(wall[0]-lo[1]) < 1e-3, wall
+# At 5.05 mm from the axis the outer chamfer is open, but the throat is closed.
+chamfer_hits = rear_crossings(119.35, 7.8)
+assert chamfer_hits and 0 < chamfer_hits[0]-lo[1] < 0.45, chamfer_hits
+assert rear_crossings(114.33, 10.5)
 # Reuse the ray test with axes remapped and a local ray to verify that the
 # new floor has a continuous bottom face.
 floor_triangles = [tuple((x, z-30.0, y) for x, y, z in t) for t in triangles]
 floor_hits = rear_crossings(83.03, 10.52, floor_triangles, limit=-24)
 assert floor_hits and abs(floor_hits[0]+30.0) < 1e-3, floor_hits
-print(f"{len(triangles)} triangles, one closed shell, rear USB throat and pocket, former switch area, and flat bottom verified.")
+print(f"{len(triangles)} triangles, one closed shell, rear USB throat and chamfer, former switch area, and flat bottom verified.")
 print(f"Bounds: {tuple(round(hi[i]-lo[i], 2) for i in range(3))} mm")

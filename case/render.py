@@ -51,7 +51,7 @@ if assembly:
             switch.name = key["ref"]
             switch.location = (float(key["x_mm"]), float(key["y_mm"]), switch_z)
     bpy.data.objects.remove(sample, do_unlink=True)
-if mode in ("assembly", "lower"):
+if mode in ("assembly", "lower", "finish"):
     scad = (Path(__file__).parent / "review.scad").read_text()
     def values(name):
         raw = re.search(rf"^{name} = (.*?);", scad, re.M)[1]
@@ -60,12 +60,16 @@ if mode in ("assembly", "lower"):
     xw, xl = values("xiao_wh")
     usb_x, = values("usb_x")
     pcb_back = values("pcb_min")[1]
-    overhang, = values("usb_face_overhang")
+    fit, = values("fit")
+    wall, = values("wall")
+    outer_face = pcb_back-fit-wall
+    usb_face = outer_face+values("usb_face_recess_raw")[0]
+    overhang, = values("xiao_connector_overhang_study")
     xz, = values("xiao_z")
     xh, = values("xiao_height")
-    colored_box("XIAO envelope", (usb_x-xw/2, pcb_back, xz), (xw,xl,xh), (0.15,0.48,0.76))
+    colored_box("XIAO envelope", (usb_x-xw/2, usb_face+overhang, xz), (xw,xl,xh), (0.15,0.48,0.76))
     port_z, = values("usb_z")
-    colored_box("USB-C interface envelope", (usb_x-4.5, pcb_back-overhang, port_z-1.45), (9,overhang+0.8,2.9), (0.63,0.68,0.72))
+    colored_box("USB-C interface envelope", (usb_x-4.5, usb_face, port_z-1.45), (9,overhang+0.8,2.9), (0.63,0.68,0.72))
     bx, by = values("battery_xy")
     bw, bl = values("battery_wh")
     bz, = values("battery_z")
@@ -109,6 +113,8 @@ if assembly:
         ("exploded", (115, -320, 260), 325),
         ("lower-bay", (0, -90, 350), 310),
     )
+if mode == "finish":
+    views = (("lower-bay", (0, -90, 350), 310), ("usb-detail", (0, -100, 8), 35))
 if mode == "lower":
     views = (("lower-bay", (0, -90, 350), 310),)
 for name, direction, scale in views:
@@ -122,6 +128,11 @@ for name, direction, scale in views:
         for obj in [pcb, plate] + [obj for obj in bpy.context.scene.objects if obj.name.startswith("SW")]:
             obj.hide_render = True
         target.z = 8
+    if name == "usb-detail":
+        for obj in bpy.context.scene.objects:
+            if obj.name.endswith("envelope"):
+                obj.hide_render = True
+        target = Vector((114.3, -5.05, 7.8))
     camera.location = target + Vector(direction)
     camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.ortho_scale = scale

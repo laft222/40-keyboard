@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parent
 OUTLINE = (-1, -1, 229.6, 77.2)
 MOUNTS = ((7.5, 2.75), (221.1, 2.75), (7.5, 73.45), (216.35, 73.45))
 ZONES = (
-    (105.4, -1, 17.8, 21, "XIAO underside*", "#66d4f2"),
+    (105.4, -3.40, 17.8, 21, "XIAO underside*", "#66d4f2"),
     (104.4, 14, 19.8, 6, "RF reserve*", "#ffa970"),
-    (153, 20, 54, 34, "LiPo underside*", "#f6d176"),
+    (143, 19, 66, 38, "LiPo underside*", "#f6d176"),
 )
 
 

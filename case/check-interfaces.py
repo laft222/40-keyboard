@@ -63,7 +63,11 @@ def main():
     assert rear_gap >= 1.0
     print(f"Current battery guide rear wall gap: {rear_gap:.2f} mm")
     xiao_width, xiao_length = dimensions("xiao_wh")
-    xiao = box(scalar("usb_x")-xiao_width/2, low[1], xiao_width, xiao_length)
+    paint = scalar("paint_offset")
+    outer_rear = low[1]-margin-wall
+    xiao_y = outer_rear+scalar("usb_face_recess_raw")+scalar("xiao_connector_overhang_study")
+    xiao = box(scalar("usb_x")-xiao_width/2, xiao_y, xiao_width, xiao_length)
+    print(f"Nominal painted case: {pcb_width+2*(margin+wall+paint):.2f} × {pcb_depth+2*(margin+wall+paint):.2f} mm")
     assert not overlaps(xiao, battery)
     assert all(not overlaps(xiao, mount) for mount in mounts)
     obstacles = {"battery": battery, "XIAO": xiao}
@@ -94,9 +98,9 @@ def main():
     print(f"Available downward projection at 0.50 mm reserve: {allowed-0.5:.2f} mm")
     xiao_gap = scalar("pcb_under")-scalar("xiao_z")-scalar("xiao_height")
     print(f"XIAO to PCB underside: {xiao_gap:.2f} mm nominal, {xiao_gap-0.5:.2f} mm projection budget at 0.50 mm reserve")
-    web = scalar("usb_wall_web")
-    overhang = scalar("usb_face_overhang")
-    study = scalar("plug_reach_study") - (web + margin - overhang)
+    study = scalar("plug_reach_study") - scalar("usb_face_recess_raw") - paint
+    w, h = dimensions("usb_window")
+    print(f"Nominal painted USB throat: {w-2*paint:.2f} × {h-2*paint:.2f} mm")
     print(f"USB travel at assumed plug reach and connector position: {study:.2f} mm")
     print("Scope: pads and envelopes; assembly body, solder, tolerances and moving parts require Step 4.")
 
