@@ -1,11 +1,11 @@
 """Generate the 44-opening FR-4 fit study from the PCB switch-center table."""
+import argparse
 import csv
 import math
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 ROOT = Path(__file__).resolve().parent
-OPENING = 14.10
 RADIUS = 0.60
 OFFSET = 30.0
 OUTLINE = (-1.0, -1.0, 229.60, 77.20)
@@ -19,8 +19,8 @@ def point(xy):
     return " ".join(f"{value + OFFSET:.5f}" for value in xy)
 
 
-def round_opening(ref, x, y):
-    d = OPENING / 2
+def round_opening(ref, x, y, opening):
+    d = opening / 2
     r = RADIUS
     k = r / math.sqrt(2)
     corners = [
@@ -35,6 +35,13 @@ def round_opening(ref, x, y):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--switch", choices=("choc-v2", "mx5"), default="choc-v2")
+    variant = parser.parse_args().switch
+    mx = variant == "mx5"
+    opening = 14.00 if mx else 14.10
+    plate_file = "plate-mx-fit-study" if mx else "plate-fit-study"
+    preview_file = "plate-mx-preview" if mx else "plate-preview"
     with (ROOT / "switch-centers.csv").open(encoding="utf-8") as file:
         rows = list(csv.DictReader(file))
     plate = [
@@ -48,12 +55,14 @@ def main():
            '<g font-family="DejaVu Sans,sans-serif">',
            '<text x="-1" y="-7" fill="#edf6f6" font-size="5">FR-4 switch plate / fit study</text>',
            '<rect x="-1" y="-1" width="230.6" height="78.2" fill="#2b6251" stroke="#9ac9a9" stroke-width=".25"/>']
+    if mx:
+        svg[3] = svg[3].replace("FR-4 switch plate", "5-pin MX FR-4 switch plate")
     centers = []
     for row in rows:
         x, y = float(row["x_mm"]), float(row["y_mm"])
         centers.append((x, y))
-        plate.extend(round_opening(row["ref"], x, y))
-        svg.append(f'<rect x="{x-OPENING/2}" y="{y-OPENING/2}" width="{OPENING}" height="{OPENING}" rx="{RADIUS}" fill="#122129" stroke="#a8cbbc" stroke-width=".2"/>')
+        plate.extend(round_opening(row["ref"], x, y, opening))
+        svg.append(f'<rect x="{x-opening/2}" y="{y-opening/2}" width="{opening}" height="{opening}" rx="{RADIUS}" fill="#122129" stroke="#a8cbbc" stroke-width=".2"/>')
         svg.append(f'<text x="{x}" y="{y+1}" fill="#edf6f6" font-size="2.7" text-anchor="middle">{row["key"]}</text>')
         if row["key"] in {"Space", "Fn1"}:
             for side in (-1, 1):
@@ -62,12 +71,12 @@ def main():
             plate.append(f'(gr_text "2u stab clearance pending" (at {point((x,y-8.5))} 0) (layer "Cmts.User") (uuid "{uid(row["ref"]+"stab")}")(effects (font (size 0.9 0.9) (thickness 0.14))))')
     assert len(centers) == len(set(centers)) == 44
     for i, (x, y) in enumerate(centers):
-        assert OUTLINE[0] < x-OPENING/2 < x+OPENING/2 < OUTLINE[2]
-        assert OUTLINE[1] < y-OPENING/2 < y+OPENING/2 < OUTLINE[3]
-        assert all(abs(x-a) >= OPENING or abs(y-b) >= OPENING for a, b in centers[:i])
+        assert OUTLINE[0] < x-opening/2 < x+opening/2 < OUTLINE[2]
+        assert OUTLINE[1] < y-opening/2 < y+opening/2 < OUTLINE[3]
+        assert all(abs(x-a) >= opening or abs(y-b) >= opening for a, b in centers[:i])
     svg += ['<text x="-1" y="83" fill="#ffdb88" font-size="2.8">Dashed markers: stabilizer clearance pending. Do not fabricate from this study.</text>', '</g></svg>']
-    (ROOT / "plate-preview.svg").write_text("\n".join(svg) + "\n", encoding="utf-8")
-    (ROOT / "plate-fit-study.kicad_pcb").write_text("\n".join(plate) + "\n)\n", encoding="utf-8")
+    (ROOT / (preview_file + ".svg")).write_text("\n".join(svg) + "\n", encoding="utf-8")
+    (ROOT / (plate_file + ".kicad_pcb")).write_text("\n".join(plate) + "\n)\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

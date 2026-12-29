@@ -1,0 +1,100 @@
+"""Generate the netlisted Choc V2 / 5-pin MX assembly-option PCB draft."""
+import csv
+import re
+from pathlib import Path
+from uuid import NAMESPACE_URL, uuid5
+
+ROOT = Path(__file__).resolve().parent
+# SideraKB hybrid pad geometry, in board coordinates, with separate back-side
+# socket land pairs. The switch contact pair has no electrical polarity.
+SOCKET_LANDS = (
+    ("CHOC", 1, 3.70, 5.90, 2.60, 2.60),
+    ("CHOC", 2, -8.70, 3.80, 2.60, 2.60),
+    ("MX", 1, 7.30, -5.08, 2.50, 2.55),
+    ("MX", 2, -7.56, -2.54, 2.50, 2.55),
+)
+ROUND_HOLES = (
+    (0, 0, 5), (-5, 3.8, 3), (0, 5.9, 3),
+    (-3.81, -2.54, 3), (2.54, -5.08, 3),
+    (5, -5.15, 1.4),
+)
+GUIDE_SLOTS = ((-5.29, 0), (5.29, 0))
+
+
+def uid(*parts):
+    return uuid5(NAMESPACE_URL, "keyboard40/hybrid/" + "/".join(map(str, parts)))
+
+
+def reference(ref, x, y, value):
+    return (
+        f'(footprint "Keyboard40:{value}" (layer "F.Cu") (uuid "{uid(ref)}") (at {x:.4f} {y:.4f}) '
+        f'(property "Reference" "{ref}" (at 0 -2) (layer "F.Fab") (uuid "{uid(ref, "ref")}") '
+        '(effects (font (size 1 1) (thickness 0.15)))) '
+        f'(property "Value" "{value}" (at 0 2) (layer "F.Fab") (hide yes) (uuid "{uid(ref, "val")}") '
+        '(effects (font (size 1 1) (thickness 0.15)))) (attr smd)'
+    )
+
+
+def pad(ref, tag, pin, x, y, w, h, side, net):
+    return (
+        f'(pad "{pin}" smd roundrect (at {x} {y}) (size {w} {h}) '
+        f'(layers "{side}.Cu" "{side}.Mask") (roundrect_rratio 0.2) '
+        f'(net {net[0]} "{net[1]}") (uuid "{uid(ref, tag, pin)}"))'
+    )
+
+
+def switch(ref, x, y, row_net, link_net):
+    parts = [reference(ref, x, y, "ChocV2_or_MX5_Hotswap")]
+    for i, (dx, dy, diameter) in enumerate(ROUND_HOLES):
+        parts.append(f'(pad "" np_thru_hole circle (at {dx} {dy}) (size {diameter} {diameter}) '
+                     f'(drill {diameter}) (layers "*.Cu" "*.Mask") (uuid "{uid(ref, "hole", i)}"))')
+    for i, (dx, dy) in enumerate(GUIDE_SLOTS):
+        # The reference overlays two circular openings on each side. One
+        # oblong opening preserves their envelope without intersecting drills.
+        parts.append(f'(pad "" np_thru_hole oval (at {dx} {dy}) (size 2.13 1.71) '
+                     f'(drill oval 2.13 1.71) (layers "*.Cu" "*.Mask") (uuid "{uid(ref, "slot", i)}"))')
+    for option, pin, dx, dy, w, h in SOCKET_LANDS:
+        parts.append(pad(ref, option, pin, dx, dy, w, h, "B", row_net if pin == 1 else link_net))
+    for option, y_label in (("CHOC", 8.55), ("MX", -7.1)):
+        parts.append(f'(fp_text user "{option}" (at 0 {y_label}) (layer "B.SilkS") '
+                     f'(uuid "{uid(ref, option, "label")}") '
+                     '(effects (font (size 0.85 0.85) (thickness 0.12)) (justify mirror)))')
+    return "\n".join(parts) + ")"
+
+
+def main():
+    keys = list(csv.DictReader((ROOT / "switch-centers.csv").open(encoding="utf-8")))
+    nets = {name: (i, name) for i, name in enumerate(
+        [f"R{i}" for i in range(6)] + [f"C{i}" for i in range(8)] + [
+            f"Net-(D{i}-A)" for i in range(1, len(keys) + 1)], 1
+    )}
+    source = (ROOT / "board-placement-study.kicad_pcb").read_text(encoding="utf-8").rstrip()
+    header, drawing = source[:-1].split("\n(gr_rect", 1)
+    header = header.replace('(paper "A4")', '(paper "A3")').replace(
+        '(44 "Edge.Cuts" user)', '(37 "B.SilkS" user "b.silkscreen") (49 "F.Fab" user) (44 "Edge.Cuts" user)'
+    )
+    output = [header]
+    output.extend(f'(net {number} "{name}")' for number, name in nets.values())
+    # Placement guides use a 20 mm canvas offset; the hybrid board uses 30.
+    output.append(re.sub(
+        r'\((start|end|mid|center|at) (-?[\d.]+) (-?[\d.]+)(?=[ )])',
+        lambda m: f'({m[1]} {float(m[2])+10:.5f} {float(m[3])+10:.5f}', "(gr_rect" + drawing
+    ))
+    # 30 mm canvas offset also keeps the rear edge within the drawing sheet.
+    output.append(f'(gr_rect (start 27 6) (end 261.60 112.20) '
+                  f'(stroke (width 0.05) (type solid)) (fill none) (layer "Edge.Cuts") (uuid "{uid("edge")}"))')
+    for i, key in enumerate(keys, 1):
+        x, y = float(key["x_mm"]) + 30, float(key["y_mm"]) + 30
+        row = nets["R" + key["candidate_matrix_row"]]
+        col = nets["C" + key["candidate_matrix_col"]]
+        link = nets[f"Net-(D{i}-A)"]
+        output.append(switch(key["ref"], x, y, row, link))
+        ref = f"D{i}"
+        output.append(reference(ref, x, y - 8.15, "D_SOD-123_study") + "\n"
+                      + pad(ref, "diode", 1, -1.65, 0, 0.9, 1.2, "F", col) + "\n"
+                      + pad(ref, "diode", 2, 1.65, 0, 0.9, 1.2, "F", link) + ")")
+    (ROOT / "hybrid-common-draft.kicad_pcb").write_text("\n".join(output) + "\n)\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
