@@ -1,0 +1,62 @@
+"""Verify a connected, closed shell and the Rev B rear-wall opening geometry."""
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+path = Path(sys.argv[1])
+vertices = [tuple(float(n) for n in line.split())
+            for line in re.findall(r"vertex ([^\n]+)", path.read_text())]
+assert vertices and len(vertices) % 3 == 0
+triangles = list(zip(vertices[0::3], vertices[1::3], vertices[2::3]))
+edges = Counter()
+neighbors = defaultdict(set)
+for a, b, c in triangles:
+    for u, v in ((a, b), (b, c), (c, a)):
+        edges[tuple(sorted((u, v)))] += 1
+        neighbors[u].add(v)
+        neighbors[v].add(u)
+queue = [vertices[0]]
+seen = set()
+while queue:
+    v = queue.pop()
+    if v not in seen:
+        seen.add(v)
+        queue.extend(neighbors[v] - seen)
+assert len(seen) == len(neighbors)
+assert all(count == 2 for count in edges.values())
+lo = tuple(min(v[i] for v in vertices) for i in range(3))
+hi = tuple(max(v[i] for v in vertices) for i in range(3))
+assert abs(lo[2]) < 1e-4 and abs(hi[2] - 22) < 1e-4
+
+
+def rear_crossings(x, z):
+    hits = []
+    for a, b, c in triangles:
+        ux, uz = b[0]-a[0], b[2]-a[2]
+        vx, vz = c[0]-a[0], c[2]-a[2]
+        det = ux*vz-uz*vx
+        if abs(det) < 1e-10:
+            continue
+        s = ((x-a[0])*vz-(z-a[2])*vx)/det
+        t = (ux*(z-a[2])-uz*(x-a[0]))/det
+        if min(s,t,1-s-t) >= -1e-8:
+            y = a[1]+s*(b[1]-a[1])+t*(c[1]-a[1])
+            if y < -24:
+                hits.append(y)
+    return sorted(hits)
+
+
+# Away from the USB opening at both its height and the old switch height.
+for x in (24.27, 204.83, 219.11):
+    for z in (8.51, 16.21):
+        walls = rear_crossings(x, z)
+        assert walls and abs(walls[0]-lo[1]) < 1e-3, (x,z,walls)
+# Single through-slot, stepped pocket to either side, and a continuous rim above it.
+assert not rear_crossings(114.53, 16.23)
+for x in (108.4, 120.6):
+    walls = rear_crossings(x, 16.21)
+    assert walls and abs(walls[0]+25.45) < 1e-3, walls
+assert rear_crossings(114.53, 20.6)
+print(f"{len(triangles)} triangles, one closed shell, rear USB throat/pocket and former switch area verified.")
+print(f"Bounds: {tuple(round(hi[i]-lo[i], 2) for i in range(3))} mm")

@@ -4,31 +4,31 @@ $fn = 48;
 pcb_min = [-3, -24];
 pcb_max = [231.6, 82.2];
 fit = 0.55;
-wall = 2.6;
-floor = 2.6;
-pcb_under = 11.2;
+wall = 3.6;
+floor = 3.4;
+pcb_under = 12.8;
 pcb_thickness = 1.6;
-lip = 18;
-chamfer = 0.8;
-corner = 3.2;
+lip = 22;
+chamfer = 1.10;
+corner = 4.6;
 mounts = [[3.5,-18],[225.1,-18],[3.5,78],[225.1,78]];
 washer_compressed = 0.45;
 collar_diameter = 4.2;
 insert_bore = 3.2;
 insert_depth = 3.4;
 boss_diameter = 7;
+boss_root_diameter = 9;
+boss_root_height = 1.3;
 
 usb_x = 114.5;
-usb_z = 14.6;
-usb_window = [10, 5];
-usb_boot_window = [16, 8];
+usb_z = 16.2;
+usb_window = [10, 4.8];
+usb_boot_window = [16, 7.8];
 usb_wall_web = 0.9;
 usb_face_overhang = 0.65;  // Required location target, not a verified PCB measurement.
 plug_reach_study = 6.65;
 min_usb_engagement = 5.5;
 
-power_x = 219;
-power_z = 8.5;
 reset_xy = [83, -9.5];
 battery_xy = [153,-22.5];
 battery_wh = [54,34];
@@ -62,23 +62,21 @@ module outer_skin() {
     }
 }
 
+module rear_passage(size, radius, y_start, y_end) {
+    translate([usb_x,y_end,usb_z])
+        rotate([90,0,0])
+            linear_extrude(y_end-y_start)
+                rounded_profile(-size/2, size/2, radius);
+}
+
 module tray() {
     difference() {
-        union() {
-            outer_skin();
-            // Integral rear wall rise keeps material over the stepped USB-C port.
-            translate([usb_x-12, outside_lo[1], floor])
-                cube([24, wall+0.1, 20.5-floor]);
-        }
+        outer_skin();
         translate([0,0,floor])
-            linear_extrude(22) rounded_profile(inside_lo, inside_hi, 0.6);
-        translate([usb_x-usb_window[0]/2, outside_lo[1]-eps, usb_z-usb_window[1]/2])
-            cube([usb_window[0], wall+2*eps, usb_window[1]]);
-        translate([usb_x-usb_boot_window[0]/2, outside_lo[1]-eps, usb_z-usb_boot_window[1]/2])
-            cube([usb_boot_window[0], wall-usb_wall_web+eps, usb_boot_window[1]]);
-        // The selected slide switch should protrude directly through this opening.
-        translate([power_x-4, outside_lo[1]-eps, power_z-1.35])
-            cube([8, wall+2*eps, 2.7]);
+            linear_extrude(lip+1) rounded_profile(inside_lo, inside_hi, 1);
+        // The boot pocket and plug throat share a centerline and form one opening.
+        rear_passage(usb_boot_window, 1.35, outside_lo[1]-eps, usb_boot_stop_y);
+        rear_passage(usb_window, 1, usb_boot_stop_y-eps, inside_lo[1]+eps);
         translate([reset_xy[0],reset_xy[1],-eps]) {
             cylinder(h=floor+2*eps,d=3.2);
             cylinder(h=0.85,d1=4.8,d2=3.2);
@@ -91,7 +89,10 @@ module boss(cx,cy) {
     translate([cx,cy,0])
         difference() {
             union() {
-                translate([0,0,floor-eps]) cylinder(h=seat-floor+eps,d=boss_diameter);
+                translate([0,0,floor-eps]) {
+                    cylinder(h=seat-floor+eps,d=boss_diameter);
+                    cylinder(h=boss_root_height,d1=boss_root_diameter,d2=boss_diameter);
+                }
                 // Integral collar sets the final PCB height and limits washer compression.
                 translate([0,0,seat-eps])
                     cylinder(h=washer_compressed+eps,d=collar_diameter);
@@ -103,6 +104,8 @@ module boss(cx,cy) {
 
 module case_study() {
     assert(usb_recess >= 0 && nominal_engagement >= min_usb_engagement);
+    assert(lip-chamfer-(usb_z+usb_boot_window[1]/2) >= 0.7);
+    assert(usb_z-usb_boot_window[1]/2 > floor);
     assert(insert_bore < collar_diameter && collar_diameter < boss_diameter);
     assert(pcb_under-insert_depth > floor);
     union() {

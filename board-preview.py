@@ -10,8 +10,7 @@ MOUNTS = ((3.5, -18), (225.1, -18), (3.5, 78), (225.1, 78))
 ZONES = (
     (103, -24, 23, 24, "XIAO / USB-C", "#66d4f2"),
     (100, -6, 29, 6, "RF reserve*", "#ffa970"),
-    (153, -18, 54, 34, "LiPo bay*", "#f6d176"),
-    (213, -14, 12, 9, "Power", "#dcf8c6"),
+    (153, -22.5, 54, 34, "LiPo bay*", "#f6d176"),
     (76, -14, 14, 9, "Reset", "#dcf8c6"),
 )
 
@@ -64,7 +63,7 @@ def main():
                 label(x - w/2 + 1.7, y + 6.6, sw["ref"], 2.2, "#9dbbbb")]
         if sw["key"] in {"Space", "Fn1"}:
             svg.append(label(x + 2, y + 6.6, "2u stab", 2.3, "#f6d176"))
-    svg.append(rect(153, -18, 54, 34, "none", 'stroke="#f6d176" stroke-width="0.4" stroke-dasharray="1.2,0.8"'))
+    svg.append(rect(153, -22.5, 54, 34, "none", 'stroke="#f6d176" stroke-width="0.4" stroke-dasharray="1.2,0.8"'))
     svg += [label(-3, 89, "Gold dots = switch centers   |   White circles = M2 mount candidates", 3),
             label(-3, 94, "* RF and battery allocation are provisional. Battery is below the PCB.", 3),
             label(-3, 99, "Placement drawing only. No copper, holes or fabrication outline released.", 3), "</g></svg>"]

@@ -6,10 +6,8 @@
 <text x="104" y="-20" font-size="2.5" fill="#102425">XIAO / USB-C</text>
 <rect x="100" y="-6" width="29" height="6" fill="#ffa970" rx="0.75" opacity="0.82"/>
 <text x="101" y="-2" font-size="2.5" fill="#102425">RF reserve*</text>
-<rect x="153" y="-18" width="54" height="34" fill="#f6d176" rx="0.75" opacity="0.82"/>
-<text x="154" y="-14" font-size="2.5" fill="#102425">LiPo bay*</text>
-<rect x="213" y="-14" width="12" height="9" fill="#dcf8c6" rx="0.75" opacity="0.82"/>
-<text x="214" y="-10" font-size="2.5" fill="#102425">Power</text>
+<rect x="153" y="-22.5" width="54" height="34" fill="#f6d176" rx="0.75" opacity="0.82"/>
+<text x="154" y="-18.5" font-size="2.5" fill="#102425">LiPo bay*</text>
 <rect x="76" y="-14" width="14" height="9" fill="#dcf8c6" rx="0.75" opacity="0.82"/>
 <text x="77" y="-10" font-size="2.5" fill="#102425">Reset</text>
 <circle cx="3.5" cy="-18" r="1.1" fill="#101b22" stroke="#eef3e1" stroke-width="0.35"/>
@@ -194,7 +192,7 @@
 <circle cx="219.075" cy="66.675" r="0.8" fill="#e3bc79"/>
 <text x="211.24999999999997" y="63.275" font-size="2.85" fill="#dce9e7">Right</text>
 <text x="211.24999999999997" y="73.27499999999999" font-size="2.2" fill="#9dbbbb">SW44</text>
-<rect x="153" y="-18" width="54" height="34" fill="none" stroke="#f6d176" stroke-width="0.4" stroke-dasharray="1.2,0.8"/>
+<rect x="153" y="-22.5" width="54" height="34" fill="none" stroke="#f6d176" stroke-width="0.4" stroke-dasharray="1.2,0.8"/>
 <text x="-3" y="89" font-size="3" fill="#dce9e7">Gold dots = switch centers   |   White circles = M2 mount candidates</text>
 <text x="-3" y="94" font-size="3" fill="#dce9e7">* RF and battery allocation are provisional. Battery is below the PCB.</text>
 <text x="-3" y="99" font-size="3" fill="#dce9e7">Placement drawing only. No copper, holes or fabrication outline released.</text>

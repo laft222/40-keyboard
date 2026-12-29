@@ -38,11 +38,12 @@ camera.data.type = "ORTHO"
 camera.data.ortho_scale = 287
 camera.data.clip_end = 1500
 scene.camera = camera
-target = Vector((114.3, 29.1, 8.2))
+target = Vector((114.3, 29.1, 10.5))
 output.mkdir(parents=True, exist_ok=True)
 for name, direction, scale in (
     ("rear", (-125, -280, 250), 287),
-    ("front", (108, 330, 190), 281),
+    ("front", (108, 330, 190), 284),
+    ("rear-straight", (0, -400, 56), 265),
 ):
     camera.location = target + Vector(direction)
     camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()

@@ -15,11 +15,11 @@
 <text x="77" y="306" font-size="19">44-key area</text>
 <text x="478" y="194" font-size="13">LiPo below PCB</text>
 <text x="721" y="169" font-size="17" font-weight="bold">Case envelope</text>
-<text x="721" y="204" font-size="28">240.9 × 112.5 mm</text>
+<text x="721" y="204" font-size="28">242.9 × 114.5 mm</text>
 <text x="721" y="247" font-size="15">USB-C at rear center</text>
 <text x="721" y="276" font-size="15">Four provisional M2 supports</text>
-<text x="721" y="305" font-size="15">2.6 mm nominal floor and wall</text>
-<text x="721" y="334" font-size="15">0.8 mm outer chamfer</text>
+<text x="721" y="305" font-size="15">3.4 mm floor · 3.6 mm wall</text>
+<text x="721" y="334" font-size="15">1.1 mm outer chamfer</text>
 <text x="48" y="476" font-size="17" font-weight="bold">Right side · front at left</text>
 <line x1="49" y1="599" x2="650" y2="599" stroke="#85959c"/>
 <path d="M65 586 L65 521 L70 515 L620 515 L626 521 L626 586 Z" fill="#51636d"/>
