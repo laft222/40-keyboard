@@ -1,37 +1,12 @@
 """Generate the 44-opening FR-4 fit study from the PCB switch-center table."""
 import argparse
 import csv
-import math
 from pathlib import Path
-from uuid import NAMESPACE_URL, uuid5
+
+from plate_geometry import RADIUS, point, round_opening, uid
 
 ROOT = Path(__file__).resolve().parent
-RADIUS = 0.60
-OFFSET = 30.0
 OUTLINE = (-1.0, -1.0, 229.60, 77.20)
-
-
-def uid(name):
-    return uuid5(NAMESPACE_URL, "keyboard40/plate-study/" + name)
-
-
-def point(xy):
-    return " ".join(f"{value + OFFSET:.5f}" for value in xy)
-
-
-def round_opening(ref, x, y, opening):
-    d = opening / 2
-    r = RADIUS
-    k = r / math.sqrt(2)
-    corners = [
-        ((x+d-r,y-d), (x+d-r+k,y-d+r-k), (x+d,y-d+r)),
-        ((x+d,y+d-r), (x+d-r+k,y+d-r+k), (x+d-r,y+d)),
-        ((x-d+r,y+d), (x-d+r-k,y+d-r+k), (x-d,y+d-r)),
-        ((x-d,y-d+r), (x-d+r-k,y-d+r-k), (x-d+r,y-d)),
-    ]
-    for i, (start, mid, end) in enumerate(corners):
-        yield f'(gr_arc (start {point(start)}) (mid {point(mid)}) (end {point(end)}) (stroke (width 0.05) (type solid)) (layer "Edge.Cuts") (uuid "{uid(ref + f"-arc{i}")}"))'
-        yield f'(gr_line (start {point(end)}) (end {point(corners[(i+1)%4][0])}) (stroke (width 0.05) (type solid)) (layer "Edge.Cuts") (uuid "{uid(ref + f"-line{i}")}"))'
 
 
 def main():
@@ -58,23 +33,34 @@ def main():
     if mx:
         svg[3] = svg[3].replace("FR-4 switch plate", "5-pin MX FR-4 switch plate")
     centers = []
+    stabilizer_edges = []
     for row in rows:
         x, y = float(row["x_mm"]), float(row["y_mm"])
         centers.append((x, y))
         plate.extend(round_opening(row["ref"], x, y, opening))
         svg.append(f'<rect x="{x-opening/2}" y="{y-opening/2}" width="{opening}" height="{opening}" rx="{RADIUS}" fill="#122129" stroke="#a8cbbc" stroke-width=".2"/>')
         svg.append(f'<text x="{x}" y="{y+1}" fill="#edf6f6" font-size="2.7" text-anchor="middle">{row["key"]}</text>')
-        if row["key"] in {"Space", "Fn1"}:
+        if row["key"] in {"Space", "Fn1"} and not mx:
             for side in (-1, 1):
-                sx = x + side * 12.0
-                svg.append(f'<circle cx="{sx}" cy="{y}" r="2" fill="none" stroke="#ffdb88" stroke-width=".4" stroke-dasharray=".7,.5"/>')
-            plate.append(f'(gr_text "2u stab clearance pending" (at {point((x,y-8.5))} 0) (layer "Cmts.User") (uuid "{uid(row["ref"]+"stab")}")(effects (font (size 0.9 0.9) (thickness 0.14))))')
+                sx = x + side * 11.9
+                name = f"{row['ref']}-stab-{side}"
+                # 180° orientation of the OEM screw-in relief keeps the wire
+                # opening inboard of the front plate edge.
+                stabilizer_edges.extend(round_opening(name, sx, y+2.725, 6, 12.95, 0.6))
+                sy = y-9.9
+                stabilizer_edges.append(
+                    f'(gr_circle (center {point((sx,sy))}) (end {point((sx+1.6,sy))}) '
+                    f'(stroke (width 0.05) (type solid)) (fill none) (layer "Edge.Cuts") (uuid "{uid(name+"-screw")}"))'
+                )
+                svg.append(f'<rect x="{sx-3}" y="{y-3.75}" width="6" height="12.95" rx=".6" fill="#122129" stroke="#ffdb88" stroke-width=".2"/>')
+                svg.append(f'<circle cx="{sx}" cy="{sy}" r="1.6" fill="#122129" stroke="#ffdb88" stroke-width=".2"/>')
+    plate.extend(stabilizer_edges)
     assert len(centers) == len(set(centers)) == 44
     for i, (x, y) in enumerate(centers):
         assert OUTLINE[0] < x-opening/2 < x+opening/2 < OUTLINE[2]
         assert OUTLINE[1] < y-opening/2 < y+opening/2 < OUTLINE[3]
         assert all(abs(x-a) >= opening or abs(y-b) >= opening for a, b in centers[:i])
-    svg += ['<text x="-1" y="83" fill="#ffdb88" font-size="2.8">Dashed markers: stabilizer clearance pending. Do not fabricate from this study.</text>', '</g></svg>']
+    svg += ['<text x="-1" y="83" fill="#ffdb88" font-size="2.8">Fit study. Verify switch and stabilizer clearances with the selected parts before fabrication.</text>', '</g></svg>']
     (ROOT / (preview_file + ".svg")).write_text("\n".join(svg) + "\n", encoding="utf-8")
     (ROOT / (plate_file + ".kicad_pcb")).write_text("\n".join(plate) + "\n)\n", encoding="utf-8")
 

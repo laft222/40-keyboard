@@ -47,21 +47,21 @@ def check_centers():
     arcs = re.findall(r'\(gr_arc \(start ([.0-9]+) ([.0-9]+)\)', plate_text)
     pcb_text = (ROOT / "hybrid-common-draft.kicad_pcb").read_text()
     placements = re.findall(
-        r'\(footprint "Keyboard40:ChocV2_or_MX5_Hotswap" \(layer "F.Cu"\) \(uuid "[^"]+"\) \(at ([\d.]+) ([\d.]+)\)',
+        r'\(footprint "Keyboard40:ChocV2_or_MX5_Hotswap" \(layer "F.Cu"\) \(uuid "[^"]+"\) \(at ([\d.]+) ([\d.]+) ([-\d.]+)\)',
         pcb_text,
     )
     errs = []
-    assert len(rows) == len(placements) == 44 and len(arcs) == 4*len(rows)
+    assert len(rows) == len(placements) == 44 and len(arcs) >= 4*len(rows)
     for i, row in enumerate(rows):
         expected = (float(row["x_mm"]), float(row["y_mm"]))
         center = tuple((float(j)+float(k))/2-30 for j,k in zip(arcs[4*i], arcs[4*i+2]))
-        pcb_center = tuple(float(j)-30 for j in placements[i])
+        pcb_center = tuple(float(j)-30 for j in placements[i][:2])
         errs.extend((math.dist(center, expected), math.dist(pcb_center, expected), math.dist(center, pcb_center)))
-    return rows, max(errs)
+    return rows, [float(point[2]) for point in placements], max(errs)
 
 
 def main():
-    rows, center_error = check_centers()
+    rows, pcb_angles, center_error = check_centers()
     underside = field("pcb_under")
     pcb_top = underside+field("pcb_thickness")
     # Reference offset from the PG1353 footprint; the housing base approaches PCB top.
@@ -84,6 +84,18 @@ def main():
     best_switch = assembled.translate((x,y,switch_z))
     pcb_fit_volume = pcb_volumes[90]
     plate_fit_volume = round(common(best_switch, plate_local), 4)
+    wide_volumes = {}
+    for key, angle in zip(rows, pcb_angles):
+        if not angle:
+            continue
+        sx, sy = float(key["x_mm"]), float(key["y_mm"])
+        trial = assembled.rotate((0,0,0),(0,0,1),-angle).translate((sx,sy,switch_z))
+        window = box(sx,sy,switch_z,17,17,18)
+        wide_volumes[key["ref"]] = {
+            "switch_heading_degrees": 90-angle,
+            "pcb_overlap_mm3": round(common(trial, pcb.intersect(window)), 4),
+            "plate_overlap_mm3": round(common(trial, plate.intersect(window)), 4),
+        }
     # A conservative rectangular interior with its rounded corners excluded.
     gap = field("fit")
     low = re.search(r"^pcb_min = \[([^]]+)\];", SCAD, re.M)[1]
@@ -105,11 +117,12 @@ def main():
         "pcb_overlap_mm3_at_display_heading": pcb_fit_volume,
         "plate_overlap_mm3_at_display_heading": plate_fit_volume,
         "choc_sample_contact_model_xy_mm_at_90": [[0,5.9],[5,3.8],[-5,-5.15]],
-        "choc_current_board_hole_xy_mm": [[0,5.9],[-5,3.8],[5,-5.15]],
+        "choc_current_board_hole_xy_mm": [[0,5.9],[5,3.8],[-5,-5.15]],
         "min_switch_to_conservative_inner_wall_mm": round(min(gaps), 4),
         "pcb_substrate_z_mm": [round(pcb.BoundingBox().zmin, 4), round(pcb.BoundingBox().zmax, 4)],
         "plate_substrate_z_mm": [round(plate.BoundingBox().zmin, 4), round(plate.BoundingBox().zmax, 4)],
         "switch_origin_z_mm": round(switch_z, 4),
+        "wide_switch_checks": wide_volumes,
     }
     (OUT / "results.json").write_text(json.dumps(result, indent=2)+"\n")
     print(json.dumps(result, indent=2), flush=True)

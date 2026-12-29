@@ -8,10 +8,10 @@
 <text x="105.4" y="18" font-size="2.5" fill="#102425">RF reserve*</text>
 <rect x="143" y="19" width="66" height="38" fill="#f6d176" rx="0.75" opacity="0.82"/>
 <text x="144" y="23" font-size="2.5" fill="#102425">LiPo underside*</text>
-<circle cx="7.5" cy="2.75" r="1.1" fill="#101b22" stroke="#eef3e1" stroke-width="0.35"/>
-<circle cx="221.1" cy="2.75" r="1.1" fill="#101b22" stroke="#eef3e1" stroke-width="0.35"/>
-<circle cx="7.5" cy="73.45" r="1.1" fill="#101b22" stroke="#eef3e1" stroke-width="0.35"/>
-<circle cx="216.35" cy="73.45" r="1.1" fill="#101b22" stroke="#eef3e1" stroke-width="0.35"/>
+<circle cx="2" cy="0.5" r="1.1" fill="#101b22" stroke="#eef3e1" stroke-width="0.35"/>
+<circle cx="211.5" cy="0.5" r="1.1" fill="#101b22" stroke="#eef3e1" stroke-width="0.35"/>
+<circle cx="1" cy="75.5" r="1.1" fill="#101b22" stroke="#eef3e1" stroke-width="0.35"/>
+<circle cx="210.5" cy="75.5" r="1.1" fill="#101b22" stroke="#eef3e1" stroke-width="0.35"/>
 <rect x="0.45" y="0.45000000000000107" width="18.150000000000002" height="18.15" fill="#245348" rx="1" stroke="#5d8b75" stroke-width="0.2"/>
 <circle cx="9.525" cy="9.525" r="0.8" fill="#e3bc79"/>
 <text x="1.7" y="6.125" font-size="2.85" fill="#dce9e7">Esc</text>

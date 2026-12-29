@@ -81,12 +81,16 @@
 <text x="66.675" y="67.675" fill="#edf6f6" font-size="2.7" text-anchor="middle">Muhenkan</text>
 <rect x="88.2" y="59.625" width="14.1" height="14.1" rx="0.6" fill="#122129" stroke="#a8cbbc" stroke-width=".2"/>
 <text x="95.25" y="67.675" fill="#edf6f6" font-size="2.7" text-anchor="middle">Space</text>
-<circle cx="83.25" cy="66.675" r="2" fill="none" stroke="#ffdb88" stroke-width=".4" stroke-dasharray=".7,.5"/>
-<circle cx="107.25" cy="66.675" r="2" fill="none" stroke="#ffdb88" stroke-width=".4" stroke-dasharray=".7,.5"/>
+<rect x="80.35" y="62.925" width="6" height="12.95" rx=".6" fill="#122129" stroke="#ffdb88" stroke-width=".2"/>
+<circle cx="83.35" cy="56.775" r="1.6" fill="#122129" stroke="#ffdb88" stroke-width=".2"/>
+<rect x="104.15" y="62.925" width="6" height="12.95" rx=".6" fill="#122129" stroke="#ffdb88" stroke-width=".2"/>
+<circle cx="107.15" cy="56.775" r="1.6" fill="#122129" stroke="#ffdb88" stroke-width=".2"/>
 <rect x="126.3" y="59.625" width="14.1" height="14.1" rx="0.6" fill="#122129" stroke="#a8cbbc" stroke-width=".2"/>
 <text x="133.35" y="67.675" fill="#edf6f6" font-size="2.7" text-anchor="middle">Fn1</text>
-<circle cx="121.35" cy="66.675" r="2" fill="none" stroke="#ffdb88" stroke-width=".4" stroke-dasharray=".7,.5"/>
-<circle cx="145.35" cy="66.675" r="2" fill="none" stroke="#ffdb88" stroke-width=".4" stroke-dasharray=".7,.5"/>
+<rect x="118.44999999999999" y="62.925" width="6" height="12.95" rx=".6" fill="#122129" stroke="#ffdb88" stroke-width=".2"/>
+<circle cx="121.44999999999999" cy="56.775" r="1.6" fill="#122129" stroke="#ffdb88" stroke-width=".2"/>
+<rect x="142.25" y="62.925" width="6" height="12.95" rx=".6" fill="#122129" stroke="#ffdb88" stroke-width=".2"/>
+<circle cx="145.25" cy="56.775" r="1.6" fill="#122129" stroke="#ffdb88" stroke-width=".2"/>
 <rect x="154.875" y="59.625" width="14.1" height="14.1" rx="0.6" fill="#122129" stroke="#a8cbbc" stroke-width=".2"/>
 <text x="161.925" y="67.675" fill="#edf6f6" font-size="2.7" text-anchor="middle">Henkan</text>
 <rect x="173.92499999999998" y="59.625" width="14.1" height="14.1" rx="0.6" fill="#122129" stroke="#a8cbbc" stroke-width=".2"/>
@@ -95,5 +99,5 @@
 <text x="200.025" y="67.675" fill="#edf6f6" font-size="2.7" text-anchor="middle">Down</text>
 <rect x="212.02499999999998" y="59.625" width="14.1" height="14.1" rx="0.6" fill="#122129" stroke="#a8cbbc" stroke-width=".2"/>
 <text x="219.075" y="67.675" fill="#edf6f6" font-size="2.7" text-anchor="middle">Right</text>
-<text x="-1" y="83" fill="#ffdb88" font-size="2.8">Dashed markers: stabilizer clearance pending. Do not fabricate from this study.</text>
+<text x="-1" y="83" fill="#ffdb88" font-size="2.8">Fit study. Verify switch and stabilizer clearances with the selected parts before fabrication.</text>
 </g></svg>

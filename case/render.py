@@ -2,6 +2,7 @@
 from pathlib import Path
 import csv
 import json
+import math
 import re
 import sys
 
@@ -43,15 +44,19 @@ if assembly:
     pcb = load_mesh(folder / "pcb-positioned.stl", "PCB", (0.06, 0.37, 0.31))
     plate = load_mesh(folder / "plate-positioned.stl", "FR-4 plate", (0.48, 0.61, 0.53))
     sample = load_mesh(folder / "switch-oriented.stl", "PG1353", (0.62, 0.29, 0.13))
-    switch_z = json.loads((folder / "results.json").read_text())["switch_origin_z_mm"]
+    results = json.loads((folder / "results.json").read_text())
+    switch_z = results["switch_origin_z_mm"]
     with (Path(__file__).resolve().parents[1] / "switch-centers.csv").open() as table:
         for key in csv.DictReader(table):
             switch = sample.copy()
             bpy.context.collection.objects.link(switch)
             switch.name = key["ref"]
             switch.location = (float(key["x_mm"]), float(key["y_mm"]), switch_z)
+            wide = results.get("wide_switch_checks", {}).get(key["ref"])
+            if wide:
+                switch.rotation_euler.z = math.radians(wide["switch_heading_degrees"]-90)
     bpy.data.objects.remove(sample, do_unlink=True)
-if mode in ("assembly", "lower", "finish"):
+if mode in ("assembly", "lower", "finish", "shared"):
     scad = (Path(__file__).parent / "review.scad").read_text()
     def values(name):
         raw = re.search(rf"^{name} = (.*?);", scad, re.M)[1]
@@ -74,6 +79,11 @@ if mode in ("assembly", "lower", "finish"):
     bw, bl = values("battery_wh")
     bz, = values("battery_z")
     bh, = values("battery_height")
+    if mode == "shared":
+        sw, sl = values("shared_pack_wh")
+        sh, = values("shared_pack_height")
+        bx, by = bx+(bw-sw)/2, by+(bl-sl)/2
+        bw, bl, bh = sw, sl, sh
     colored_box("Battery envelope", (bx,by,bz), (bw,bl,bh), (0.84,0.62,0.18))
 
 scene = bpy.context.scene
@@ -115,7 +125,7 @@ if assembly:
     )
 if mode == "finish":
     views = (("lower-bay", (0, -90, 350), 310), ("usb-detail", (0, -100, 8), 35))
-if mode == "lower":
+if mode in ("lower", "shared"):
     views = (("lower-bay", (0, -90, 350), 310),)
 for name, direction, scale in views:
     if name == "exploded":

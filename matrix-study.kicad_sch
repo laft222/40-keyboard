@@ -1,4 +1,4 @@
-(kicad_sch (version 20250114) (generator "keyboard40") (uuid "6142433f-4ad3-5954-8013-7e9acd783358") (paper "A3")
+(kicad_sch (version 20250114) (generator "keyboard40") (uuid "6142433f-4ad3-5954-8013-7e9acd783358") (paper "A2")
 (title_block (title "Keyboard40 / provisional 6 x 8 matrix") (rev "A-study"))
 (lib_symbols (symbol "Switch:SW_Push"
 		(pin_numbers
@@ -316,7 +316,165 @@
 			)
 		)
 		(embedded_fonts no)
-	))
+	)(symbol "Connector_Generic:Conn_01x02"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x02"
+			(at 0 -5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Conn_01x02_1_1"
+			(rectangle
+				(start -1.27 1.27)
+				(end 1.27 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "Keyboard40:XIAO_nRF52840_Plus" (pin_names (offset 0.5)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 22.86 0) (effects (font (size 1.27 1.27)))) (property "Value" "XIAO nRF52840 Plus" (at 0 -19.05 0) (effects (font (size 1.27 1.27)))) (symbol "XIAO_nRF52840_Plus_0_1" (rectangle (start -10.16 20.32) (end 10.16 -17.78) (stroke (width 0) (type default)) (fill (type background)))) (symbol "XIAO_nRF52840_Plus_1_1"
+(pin passive line (at 12.70 17.78 180) (length 2.54) (name "D0" (effects (font (size 1 1)))) (number "D0" (effects (font (size 0.85 0.85)))))
+(pin passive line (at 12.70 15.24 180) (length 2.54) (name "D1" (effects (font (size 1 1)))) (number "D1" (effects (font (size 0.85 0.85)))))
+(pin passive line (at 12.70 12.70 180) (length 2.54) (name "D2" (effects (font (size 1 1)))) (number "D2" (effects (font (size 0.85 0.85)))))
+(pin passive line (at 12.70 10.16 180) (length 2.54) (name "D3" (effects (font (size 1 1)))) (number "D3" (effects (font (size 0.85 0.85)))))
+(pin passive line (at 12.70 7.62 180) (length 2.54) (name "D4" (effects (font (size 1 1)))) (number "D4" (effects (font (size 0.85 0.85)))))
+(pin passive line (at 12.70 5.08 180) (length 2.54) (name "D5" (effects (font (size 1 1)))) (number "D5" (effects (font (size 0.85 0.85)))))
+(pin passive line (at 12.70 2.54 180) (length 2.54) (name "D6" (effects (font (size 1 1)))) (number "D6" (effects (font (size 0.85 0.85)))))
+(pin passive line (at 12.70 0.00 180) (length 2.54) (name "D7" (effects (font (size 1 1)))) (number "D7" (effects (font (size 0.85 0.85)))))
+(pin passive line (at 12.70 -2.54 180) (length 2.54) (name "D8" (effects (font (size 1 1)))) (number "D8" (effects (font (size 0.85 0.85)))))
+(pin passive line (at 12.70 -5.08 180) (length 2.54) (name "D9" (effects (font (size 1 1)))) (number "D9" (effects (font (size 0.85 0.85)))))
+(pin passive line (at 12.70 -7.62 180) (length 2.54) (name "D10" (effects (font (size 1 1)))) (number "D10" (effects (font (size 0.85 0.85)))))
+(pin passive line (at 12.70 -10.16 180) (length 2.54) (name "D11" (effects (font (size 1 1)))) (number "D11" (effects (font (size 0.85 0.85)))))
+(pin passive line (at 12.70 -12.70 180) (length 2.54) (name "D12" (effects (font (size 1 1)))) (number "D12" (effects (font (size 0.85 0.85)))))
+(pin passive line (at 12.70 -15.24 180) (length 2.54) (name "D13" (effects (font (size 1 1)))) (number "D13" (effects (font (size 0.85 0.85)))))
+(pin passive line (at -12.70 12.70 0) (length 2.54) (name "BAT+" (effects (font (size 1 1)))) (number "BAT+" (effects (font (size 0.85 0.85)))))
+(pin passive line (at -12.70 10.16 0) (length 2.54) (name "BAT-" (effects (font (size 1 1)))) (number "BAT-" (effects (font (size 0.85 0.85)))))
+(pin passive line (at -12.70 7.62 0) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "GND" (effects (font (size 0.85 0.85))))))))
 (label "R0" (at 20.32 25.40 0) (effects (font (size 1.27 1.27))) (uuid "48933134-fed7-5c43-9cb0-d94bf4aa39bb"))
 (label "C0" (at 64.77 25.40 0) (effects (font (size 1.27 1.27))) (uuid "45b98719-e7d5-5049-ab6d-6b8f4fb196f4"))
 (wire (pts (xy 20.32 25.40) (xy 30.48 25.40)) (stroke (width 0) (type default)) (uuid "10c35ac9-5230-52c4-9482-6c34175a19c8"))
@@ -625,5 +783,45 @@
 (wire (pts (xy 328.93 254.00) (xy 339.09 254.00)) (stroke (width 0) (type default)) (uuid "899001ee-0029-5255-bb32-7f16b7630c6c"))
 (symbol (lib_id "Switch:SW_Push") (at 309.88 254.00 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "5c8dc9d6-fbc2-5b27-9170-1326f8b622ef") (property "Reference" "SW44" (at 309.88 248.92 0) (effects (font (size 1.27 1.27)))) (property "Value" "Right" (at 309.88 257.81 0) (effects (font (size 1.27 1.27)))) (instances (project "matrix-study" (path "/6142433f-4ad3-5954-8013-7e9acd783358" (reference "SW44") (unit 1)))))
 (symbol (lib_id "Device:D") (at 325.12 254.00 180) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "d1a7bdf8-e40b-5b98-b20d-18e046d3a2a7") (property "Reference" "D44" (at 325.12 248.92 0) (effects (font (size 1.27 1.27)))) (property "Value" "B5819W?" (at 325.12 257.81 0) (effects (font (size 1.27 1.27)))) (instances (project "matrix-study" (path "/6142433f-4ad3-5954-8013-7e9acd783358" (reference "D44") (unit 1)))))
+(symbol (lib_id "Keyboard40:XIAO_nRF52840_Plus") (at 388.62 73.66 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "d3bcc7ee-6516-50f0-bc6e-72a10d0216b0") (property "Reference" "U1" (at 388.62 50.80 0) (effects (font (size 1.27 1.27)))) (property "Value" "XIAO nRF52840 Plus" (at 388.62 92.71 0) (effects (font (size 1.27 1.27)))) (instances (project "matrix-study" (path "/6142433f-4ad3-5954-8013-7e9acd783358" (reference "U1") (unit 1)))))
+(symbol (lib_id "Connector_Generic:Conn_01x02") (at 345.44 43.18 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "b566c26a-81c1-58cd-9409-45a0e37d59dc") (property "Reference" "J1" (at 345.44 38.10 0) (effects (font (size 1.27 1.27)))) (property "Value" "503048 PCM 1S battery interface" (at 363.22 34.18 0) (effects (font (size 1.27 1.27)))) (instances (project "matrix-study" (path "/6142433f-4ad3-5954-8013-7e9acd783358" (reference "J1") (unit 1)))))
+(wire (pts (xy 401.32 55.88) (xy 406.40 55.88)) (stroke (width 0) (type default)) (uuid "5bad5617-f0e3-5ba9-94fa-309873a8cd9b"))
+(label "R0" (at 406.40 55.88 0) (effects (font (size 1.27 1.27))) (uuid "aec7d667-a8f1-5463-98a3-f06a0355df61"))
+(wire (pts (xy 401.32 58.42) (xy 406.40 58.42)) (stroke (width 0) (type default)) (uuid "44f41945-65bf-516c-a647-f36d0baf5882"))
+(label "R1" (at 406.40 58.42 0) (effects (font (size 1.27 1.27))) (uuid "b5e8db71-f870-56ea-a994-a510a9b06b05"))
+(wire (pts (xy 401.32 60.96) (xy 406.40 60.96)) (stroke (width 0) (type default)) (uuid "71083773-d91d-5840-ac2d-75c49efe15a6"))
+(label "R2" (at 406.40 60.96 0) (effects (font (size 1.27 1.27))) (uuid "e0065d7a-2ab6-5d10-9032-82af0d5308d2"))
+(wire (pts (xy 401.32 63.50) (xy 406.40 63.50)) (stroke (width 0) (type default)) (uuid "842e51b5-73ae-5ebe-a8cd-a45baf5e279c"))
+(label "R3" (at 406.40 63.50 0) (effects (font (size 1.27 1.27))) (uuid "cc188e8e-367c-5ad3-8ccd-65447030f82d"))
+(wire (pts (xy 401.32 66.04) (xy 406.40 66.04)) (stroke (width 0) (type default)) (uuid "61ed46a5-d827-50e2-8e18-417b82fd7ef7"))
+(label "R4" (at 406.40 66.04 0) (effects (font (size 1.27 1.27))) (uuid "67b1150c-7464-590e-ae06-26d21b431413"))
+(wire (pts (xy 401.32 68.58) (xy 406.40 68.58)) (stroke (width 0) (type default)) (uuid "5867b6f2-2da6-5ff3-a6f0-23e01012322d"))
+(label "R5" (at 406.40 68.58 0) (effects (font (size 1.27 1.27))) (uuid "a1e05d18-4ee5-5b11-9e13-5dfa45fc7a10"))
+(wire (pts (xy 401.32 71.12) (xy 406.40 71.12)) (stroke (width 0) (type default)) (uuid "a4048a5b-0173-59cd-abd7-fca6cd3849ba"))
+(label "C0" (at 406.40 71.12 0) (effects (font (size 1.27 1.27))) (uuid "03dfd6f9-b289-5095-9acc-69e90c2f4b90"))
+(wire (pts (xy 401.32 73.66) (xy 406.40 73.66)) (stroke (width 0) (type default)) (uuid "00fd1cc6-5687-5a28-975f-6ea76af302bc"))
+(label "C1" (at 406.40 73.66 0) (effects (font (size 1.27 1.27))) (uuid "3a405453-b8cf-5e45-b653-f52cb9a8f70f"))
+(wire (pts (xy 401.32 76.20) (xy 406.40 76.20)) (stroke (width 0) (type default)) (uuid "69f853c7-ebb6-57d9-8c79-5cc36b95c973"))
+(label "C2" (at 406.40 76.20 0) (effects (font (size 1.27 1.27))) (uuid "92d11f99-0ab8-59cf-90cd-03c200a31c59"))
+(wire (pts (xy 401.32 78.74) (xy 406.40 78.74)) (stroke (width 0) (type default)) (uuid "9405ab9d-3c08-566a-9804-912b393632cd"))
+(label "C3" (at 406.40 78.74 0) (effects (font (size 1.27 1.27))) (uuid "7edf4afd-f2ef-5afd-867f-cfe5c0ce5055"))
+(wire (pts (xy 401.32 81.28) (xy 406.40 81.28)) (stroke (width 0) (type default)) (uuid "f6fa3374-08ca-5b8c-95f8-3de041f111f0"))
+(label "C4" (at 406.40 81.28 0) (effects (font (size 1.27 1.27))) (uuid "4981fbfc-c922-576b-a51c-99945c7543cb"))
+(wire (pts (xy 401.32 83.82) (xy 406.40 83.82)) (stroke (width 0) (type default)) (uuid "fdb765e6-bb0a-561b-aaad-d283b2ea1fd8"))
+(label "C5" (at 406.40 83.82 0) (effects (font (size 1.27 1.27))) (uuid "d6d4e7cf-1f26-563e-bacd-1fd8225fcc3e"))
+(wire (pts (xy 401.32 86.36) (xy 406.40 86.36)) (stroke (width 0) (type default)) (uuid "032668f5-cf39-5049-9a09-5e61687bf806"))
+(label "C6" (at 406.40 86.36 0) (effects (font (size 1.27 1.27))) (uuid "16e801c2-f0e6-5657-9f8d-99f70cbe1b00"))
+(wire (pts (xy 401.32 88.90) (xy 406.40 88.90)) (stroke (width 0) (type default)) (uuid "d75c1a9f-ebf1-5088-a557-ca082c4527d5"))
+(label "C7" (at 406.40 88.90 0) (effects (font (size 1.27 1.27))) (uuid "f5c78b20-2770-5199-b19a-827589a14a86"))
+(wire (pts (xy 375.92 60.96) (xy 370.84 60.96)) (stroke (width 0) (type default)) (uuid "cf7f9be1-5bbd-596c-b1c0-06edeaef4dad"))
+(label "BAT_1S" (at 370.84 60.96 0) (effects (font (size 1.27 1.27))) (uuid "1f398a8c-01ae-526e-b261-1dbbbf3e6664"))
+(wire (pts (xy 375.92 63.50) (xy 370.84 63.50)) (stroke (width 0) (type default)) (uuid "be523649-93d8-53dc-a1a8-3a7e0cd33684"))
+(label "GND" (at 370.84 63.50 0) (effects (font (size 1.27 1.27))) (uuid "ed66ec0f-1456-5b11-93a8-d17670fde454"))
+(wire (pts (xy 375.92 66.04) (xy 370.84 66.04)) (stroke (width 0) (type default)) (uuid "4cd2dec9-60bd-5dff-be51-00a6093b21e6"))
+(label "GND" (at 370.84 66.04 0) (effects (font (size 1.27 1.27))) (uuid "cfdebf6d-9b83-531c-b0b9-301332954ec1"))
+(wire (pts (xy 340.36 43.18) (xy 335.28 43.18)) (stroke (width 0) (type default)) (uuid "500c0f5d-0fd0-5020-9c7b-83ba20aa9bdb"))
+(label "BAT_1S" (at 335.28 43.18 0) (effects (font (size 1.27 1.27))) (uuid "ea847252-af46-53db-92cc-0679e2620375"))
+(wire (pts (xy 340.36 45.72) (xy 335.28 45.72)) (stroke (width 0) (type default)) (uuid "c39b0bea-bdde-520d-964a-e44619bda3f4"))
+(label "GND" (at 335.28 45.72 0) (effects (font (size 1.27 1.27))) (uuid "faff99ef-0bdf-54fd-beda-31d9de5a95ea"))
 (sheet_instances (path "/" (page "1")))
 )

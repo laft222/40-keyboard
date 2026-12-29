@@ -1,5 +1,6 @@
 """Check the current PCB's placement against enclosure interface envelopes."""
 from pathlib import Path
+import math
 import re
 import sys
 
@@ -35,7 +36,7 @@ def pad_box(pad, canvas_origin):
 
 
 def main():
-    perimeter = [drawing for drawing in board.GetDrawings() if drawing.GetLayer() == pcbnew.Edge_Cuts]
+    perimeter = [drawing for drawing in board.GetDrawings() if drawing.GetLayer() == pcbnew.Edge_Cuts and drawing.GetShape() == pcbnew.SHAPE_T_RECT]
     if len(perimeter) != 1 or perimeter[0].GetShape() != pcbnew.SHAPE_T_RECT:
         sys.exit("Expected one rectangular study outline; update this check for the new PCB perimeter.")
     edge = perimeter[0]
@@ -58,7 +59,10 @@ def main():
     r = scalar("boss_diameter")/2
     mounts = [box(x-r, y-r, 2*r, 2*r) for x, y in zip(mount_xy[::2], mount_xy[1::2])]
     assert all(not overlaps(battery, mount) for mount in mounts)
-    assert all(min(m[0]-low[0], m[1]-low[1], high[0]-m[2], high[1]-m[3]) >= 0 for m in mounts)
+    # Some boss roots blend into the case wall. The actual 2.2 mm drill,
+    # rather than the boss diameter, must fit inside the PCB outline.
+    assert all(min(x-low[0], y-low[1], high[0]-x, high[1]-y) >= 1.35
+               for x,y in zip(mount_xy[::2],mount_xy[1::2]))
     rear_gap = battery[1] - (low[1] - margin)
     assert rear_gap >= 1.0
     print(f"Current battery guide rear wall gap: {rear_gap:.2f} mm")
@@ -70,7 +74,15 @@ def main():
     print(f"Nominal painted case: {pcb_width+2*(margin+wall+paint):.2f} × {pcb_depth+2*(margin+wall+paint):.2f} mm")
     assert not overlaps(xiao, battery)
     assert all(not overlaps(xiao, mount) for mount in mounts)
-    obstacles = {"battery": battery, "XIAO": xiao}
+    sw, sh = dimensions("shared_pack_wh")
+    bw, bh = dimensions("battery_wh")
+    shared = box(battery[0]+(bw-sw)/2, battery[1]+(bh-sh)/2, sw, sh)
+    assert sw <= bw and sh <= bh
+    assert not overlaps(shared, xiao) and all(not overlaps(shared,m) for m in mounts)
+    assert scalar("shared_pack_height") <= scalar("battery_height")
+    print(f"503048 envelope margin: {(bw-sw)/2:.2f} × {(bh-sh)/2:.2f} mm per side, "
+          f"{scalar('battery_height')-scalar('shared_pack_height'):.2f} mm in height")
+    obstacles = {"battery bay": battery, "503048": shared, "XIAO": xiao}
     hits = {label: {"CHOC": set(), "MX": set()} for label in obstacles}
     mount_hits = set()
     for fp in board.GetFootprints():
@@ -80,11 +92,16 @@ def main():
             copper = pad_box(pad, origin_x)
             # The hybrid footprint puts the Choc lands toward the front
             # (positive local Y), and MX lands toward the rear.
-            family = "CHOC" if pad.GetPosition().y > fp.GetPosition().y else "MX"
+            a = math.radians(fp.GetOrientationDegrees())
+            delta = pad.GetPosition()-fp.GetPosition()
+            dx, dy = delta.x, delta.y
+            local_y = math.sin(a)*dx + math.cos(a)*dy
+            family = "CHOC" if local_y > 0 else "MX"
             for label, area in obstacles.items():
                 if overlaps(area, copper):
                     hits[label][family].add(fp.GetReference())
-            if any(overlaps(m, copper) for m in mounts):
+            if any(math.hypot(max(copper[0]-x,0,x-copper[2]), max(copper[1]-y,0,y-copper[3])) < r
+                   for x,y in zip(mount_xy[::2], mount_xy[1::2])):
                 mount_hits.add(fp.GetReference())
     for label, variants in hits.items():
         for variant, refs in variants.items():

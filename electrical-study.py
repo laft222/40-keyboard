@@ -19,14 +19,69 @@ def stock_symbol(library, name):
     return source[start:end].replace(f'(symbol "{name}"', f'(symbol "{library}:{name}"', 1)
 
 
+
+def module_pins():
+    # Seeed Plus pinout. Coordinates are local to the schematic symbol.
+    for i in range(14):
+        yield f"D{i}", 12.70, 17.78 - 2.54*i, 180, f"R{i}" if i < 6 else f"C{i-6}"
+    yield "BAT+", -12.70, 12.70, 0, "BAT_1S"
+    yield "BAT-", -12.70, 10.16, 0, "GND"
+    yield "GND", -12.70, 7.62, 0, "GND"
+
+
+def module_symbol():
+    sections = [
+        '(symbol "Keyboard40:XIAO_nRF52840_Plus" (pin_names (offset 0.5)) '
+        '(in_bom yes) (on_board yes) '
+        '(property "Reference" "U" (at 0 22.86 0) (effects (font (size 1.27 1.27)))) '
+        '(property "Value" "XIAO nRF52840 Plus" (at 0 -19.05 0) (effects (font (size 1.27 1.27)))) '
+        '(symbol "XIAO_nRF52840_Plus_0_1" (rectangle (start -10.16 20.32) (end 10.16 -17.78) '
+        '(stroke (width 0) (type default)) (fill (type background)))) '
+        '(symbol "XIAO_nRF52840_Plus_1_1"'
+    ]
+    for name, x, y, angle, _ in module_pins():
+        sections.append(f'(pin passive line (at {x:.2f} {y:.2f} {angle}) (length 2.54) '
+                        f'(name "{name}" (effects (font (size 1 1)))) '
+                        f'(number "{name}" (effects (font (size 0.85 0.85)))))')
+    return "\n".join(sections) + "))"
+
+
+def power_and_controller(page, project, effect):
+    x, y = 388.62, 73.66
+    xj, yj = 345.44, 43.18
+    parts = [
+        f'(symbol (lib_id "Keyboard40:XIAO_nRF52840_Plus") (at {x} {y} 0) (unit 1) '
+        f'(in_bom yes) (on_board yes) (dnp no) (uuid "{uid("U1")}") '
+        f'(property "Reference" "U1" (at {x} {y-22.86:.2f} 0) {effect}) '
+        f'(property "Value" "XIAO nRF52840 Plus" (at {x} {y+19.05:.2f} 0) {effect}) '
+        f'(instances (project "{project}" (path "/{page}" (reference "U1") (unit 1)))))',
+        f'(symbol (lib_id "Connector_Generic:Conn_01x02") (at {xj} {yj} 0) (unit 1) '
+        f'(in_bom yes) (on_board yes) (dnp no) (uuid "{uid("J1")}") '
+        f'(property "Reference" "J1" (at {xj} {yj-5.08:.2f} 0) {effect}) '
+        f'(property "Value" "503048 PCM 1S battery interface" (at {xj+17.78:.2f} {yj-9:.2f} 0) {effect}) '
+        f'(instances (project "{project}" (path "/{page}" (reference "J1") (unit 1)))))'
+    ]
+    for name, dx, dy, _, net in module_pins():
+        p, py = x+dx, y-dy
+        end = p+5.08 if dx > 0 else p-5.08
+        parts.append(f'(wire (pts (xy {p:.2f} {py:.2f}) (xy {end:.2f} {py:.2f})) '
+                     f'(stroke (width 0) (type default)) (uuid "{uid("Uwire"+name)}"))')
+        parts.append(f'(label "{net}" (at {end:.2f} {py:.2f} 0) {effect} (uuid "{uid("Ulabel"+name)}"))')
+    for i, net in enumerate(("BAT_1S", "GND")):
+        py = yj+2.54*i
+        parts.append(f'(wire (pts (xy {xj-5.08:.2f} {py:.2f}) (xy {xj-10.16:.2f} {py:.2f})) '
+                     f'(stroke (width 0) (type default)) (uuid "{uid("Jwire"+net)}"))')
+        parts.append(f'(label "{net}" (at {xj-10.16:.2f} {py:.2f} 0) {effect} (uuid "{uid("Jlabel"+net)}"))')
+    return parts
+
 def main():
     entries = list(csv.DictReader((ROOT / "switch-centers.csv").open(encoding="utf-8")))
     project = "matrix-study"
     page = uid("root")
     content = [
-        f'(kicad_sch (version 20250114) (generator "keyboard40") (uuid "{page}") (paper "A3")',
+        f'(kicad_sch (version 20250114) (generator "keyboard40") (uuid "{page}") (paper "A2")',
         '(title_block (title "Keyboard40 / provisional 6 x 8 matrix") (rev "A-study"))',
-        '(lib_symbols ' + stock_symbol("Switch", "SW_Push") + stock_symbol("Device", "D") + ')',
+        '(lib_symbols ' + stock_symbol("Switch", "SW_Push") + stock_symbol("Device", "D") + stock_symbol("Connector_Generic", "Conn_01x02") + module_symbol() + ')',
     ]
     effect = '(effects (font (size 1.27 1.27)))'
     for i, entry in enumerate(entries):
@@ -51,7 +106,15 @@ def main():
                 f'(property "Value" "{value}" (at {px:.2f} {y+3.81:.2f} 0) {effect}) '
                 f'(instances (project "{project}" (path "/{page}" (reference "{ref}") (unit 1)))))'
             )
+    content.extend(power_and_controller(page, project, effect))
     content.append(f'(sheet_instances (path "/" (page "1")))')
+    library = ROOT / "symbols"
+    library.mkdir(exist_ok=True)
+    symbol = module_symbol().replace('symbol "Keyboard40:', 'symbol "', 1)
+    (library / "Keyboard40.kicad_sym").write_text(
+        '(kicad_symbol_lib (version 20231120) (generator "keyboard40")\n' + symbol + '\n)\n',
+        encoding="utf-8",
+    )
     (ROOT / f"{project}.kicad_sch").write_text("\n".join(content) + "\n)\n", encoding="utf-8")
 
 

@@ -13,7 +13,7 @@ pcb_thickness = 1.6;
 lip = 21.80; // Nominal painted height is 22.00 mm.
 chamfer = 1.10;
 corner = 4.6;
-mounts = [[7.5,2.75],[221.1,2.75],[7.5,73.45],[216.35,73.45]];
+mounts = [[2,0.5],[211.5,0.5],[1,75.5],[210.5,75.5]];
 washer_compressed = 0.45;
 collar_diameter = 4.2;
 insert_bore = 3.2;
@@ -36,7 +36,10 @@ min_usb_engagement = 5.5;
 battery_xy = [143,19];
 battery_wh = [66,38];
 battery_z = 3.9;
-battery_height = 5.5;
+battery_height = 5.5; // Maximum pack height allowed by the current bay.
+shared_pack_wh = [50,30.5]; // SPINE mechanical review envelope, not SKU guaranteed maximum.
+shared_pack_height = 5.3;
+shared_pack_xy = battery_xy + (battery_wh-shared_pack_wh)/2;
 xiao_wh = [17.8,21];
 xiao_z = 5.1;
 xiao_height = 4.5;  // Review envelope, includes module and onboard USB.
@@ -125,6 +128,8 @@ module case_study() {
     assert(usb_z-usb_inner_relief[1]/2 > floor);
     assert(xiao_z >= floor && xiao_z+xiao_height < pcb_under);
     assert(battery_z >= floor && battery_z+battery_height < pcb_under);
+    assert(shared_pack_height <= battery_height);
+    assert(shared_pack_wh[0] <= battery_wh[0] && shared_pack_wh[1] <= battery_wh[1]);
     assert(insert_bore < collar_diameter && collar_diameter < boss_diameter);
     assert(pcb_under-insert_depth > floor);
     union() {
@@ -134,13 +139,17 @@ module case_study() {
 }
 
 show_interfaces = false;
+show_shared_pack = true;
 color([0.31,0.38,0.42]) case_study();
 if (show_interfaces) {
     // Non-solid guides are excluded from STL export.
     %translate([pcb_min[0],pcb_min[1],pcb_under])
         cube([pcb_max[0]-pcb_min[0],pcb_max[1]-pcb_min[1],pcb_thickness]);
-    %translate([battery_xy[0],battery_xy[1],battery_z])
-        cube([battery_wh[0],battery_wh[1],battery_height]);
+    cell_xy = show_shared_pack ? shared_pack_xy : battery_xy;
+    cell_wh = show_shared_pack ? shared_pack_wh : battery_wh;
+    cell_height = show_shared_pack ? shared_pack_height : battery_height;
+    %translate([cell_xy[0],cell_xy[1],battery_z])
+        cube([cell_wh[0],cell_wh[1],cell_height]);
     %translate([xiao_xy[0],xiao_xy[1],xiao_z])
         cube([xiao_wh[0],xiao_wh[1],xiao_height]);
 }
