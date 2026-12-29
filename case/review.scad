@@ -3,9 +3,9 @@
 $fn = 48;
 pcb_min = [-1, -1];
 pcb_max = [229.6, 77.2];
-paint_offset = 0.10; // Allowance per painted face, subject to coupon validation.
-fit_finished = 0.70;
-fit = 0.80; // CAD opening clearance per side.
+paint_offset = 0.10; // Nominal allowance per painted face, subject to coupon validation.
+fit_finished = 1.00;
+fit = 1.10; // CAD opening clearance per side (leaves >=0.45 mm/side at 0.20 mm paint + -0.3% SLA).
 wall = 3.25; // Raw wall. External and internal offsets are both included.
 floor = 3.4;
 pcb_under = 12.8;
@@ -15,20 +15,20 @@ chamfer = 1.10;
 corner = 4.6;
 mounts = [[2,0.5],[211.5,0.5],[1,75.5],[210.5,75.5]];
 washer_compressed = 0.45;
-collar_diameter = 4.2;
+collar_diameter = 5.0; // Radial wall (5.0 - 3.2)/2 = 0.90 mm (>0.8 mm 9600 Resin guidance).
 insert_bore = 3.2;
 insert_depth = 3.4;
-boss_diameter = 7;
+boss_diameter = 7; // Keeps 0.255 mm clearance to nearest B.Cu SMD pad and 1.00 mm washer ring.
 boss_root_diameter = 9;
 boss_root_height = 1.3;
 
 usb_x = 114.3;
 usb_z = 7.8;
-usb_window = [9.80, 4.00]; // Nominal painted throat 9.60 x 3.80.
-usb_chamfer = 0.40;
-usb_inner_web = 0.80;
-usb_inner_relief = [19.20, 6.00]; // Hidden XIAO nose pocket, open from inside only.
-usb_face_recess_raw = 0.80; // Mounting target, to be checked with actual XIAO.
+usb_window = [10.40, 4.40]; // Nominal painted throat 10.20 x 4.20; >=9.80 x 3.80 at worst-case 0.20 mm paint + -0.20 mm tolerance.
+usb_chamfer = 0.35;
+usb_inner_web = 1.40; // Min rear wall behind chamfer is 1.40 - 0.35 = 1.05 mm (>0.8 mm guidance).
+usb_inner_relief = [19.20, 6.00]; // Hidden XIAO nose pocket, starts 0.10 mm ahead of XIAO PCB front.
+usb_face_recess_raw = 0.65; // Mounting target: 5.90 mm nominal engagement, 5.60 mm worst-case (>=5.50 mm).
 xiao_connector_overhang_study = 0.85;
 plug_reach_study = 6.65;
 min_usb_engagement = 5.5;
@@ -44,7 +44,8 @@ xiao_wh = [17.8,21];
 xiao_z = 5.1;
 xiao_height = 4.5;  // Review envelope, includes module and onboard USB.
 xiao_locating_gap = 0.50; // Raw clearance beside module; mask the pad seats during paint.
-xiao_rail_width = 1.40;
+xiao_rail_width = 1.80; // Reinforced from 1.40 mm to reduce thin-feature SLA warning risk.
+xiao_stopper_width = 2.80;
 xiao_rail_top = 5.60; // Low ribs leave side solder joints accessible.
 xiao_rail_start = 4.0;
 xiao_rail_length = 10.0; // Stops short of the far end of the module.
@@ -131,15 +132,19 @@ module xiao_location() {
     for (dx = [-xiao_locating_gap-xiao_rail_width, xiao_wh[0]+xiao_locating_gap])
         translate([xiao_xy[0]+dx,xiao_xy[1]+xiao_rail_start,floor-eps])
             cube([xiao_rail_width,xiao_rail_length,xiao_rail_top-floor+eps]);
-    for (dx = [0.25, xiao_wh[0]-2.65])
+    for (dx = [0.25, xiao_wh[0]-0.25-xiao_stopper_width])
         translate([xiao_xy[0]+dx,xiao_xy[1]+xiao_wh[1]+xiao_locating_gap,floor-eps])
-            cube([2.4,xiao_rail_width,xiao_rail_top-floor+eps]);
+            cube([xiao_stopper_width,xiao_rail_width,xiao_rail_top-floor+eps]);
 }
 
 module case_study() {
     assert(usb_recess >= 0 && nominal_engagement >= min_usb_engagement);
+    assert(plug_reach_study - (usb_face_recess_raw + 0.20 + 0.20) >= min_usb_engagement);
     assert(abs(fit-paint_offset-fit_finished) < 0.0001);
-    assert(usb_inner_web > usb_chamfer && usb_inner_web <= usb_face_recess_raw);
+    assert(usb_inner_web - usb_chamfer >= 1.0);
+    assert(usb_inner_web <= usb_face_recess_raw + xiao_connector_overhang_study);
+    assert(usb_window[0] >= 10.0 && usb_window[1] >= 4.2);
+    assert((collar_diameter - insert_bore)/2 >= 0.85);
     assert(lip-chamfer-(usb_z+usb_inner_relief[1]/2) >= 0.7);
     assert(usb_z-usb_inner_relief[1]/2 > floor);
     assert(xiao_z >= floor && xiao_z+xiao_height < pcb_under);

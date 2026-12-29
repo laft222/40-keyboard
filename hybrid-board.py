@@ -99,7 +99,7 @@ def main():
     for i, (x, y) in enumerate(zip(coords[::2], coords[1::2]), 1):
         ref = f"H{i}"
         output.append(reference(ref, x+30, y+30, "M2_clearance") +
-                      f'(pad "" np_thru_hole circle (at 0 0) (size 2.2 2.2) (drill 2.2) '
+                      f'(pad "" np_thru_hole oval (at 0 0) (size 2.8 2.3) (drill oval 2.8 2.3) '
                       f'(layers "*.Cu" "*.Mask") (uuid "{uid(ref, "hole")}")))')
     # Fifteen flat solder terminals for the lower-tray module wiring,
     # located to the left of the antenna review area.

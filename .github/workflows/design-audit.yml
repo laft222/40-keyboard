@@ -1,0 +1,55 @@
+name: Design audit
+
+on:
+  push:
+    paths:
+      - 'case/review.scad'
+      - 'case/verify-mesh.py'
+      - 'case/generate-masking-drawing.py'
+      - 'case/masking-and-hanger-drawing.svg'
+      - 'hybrid-board.py'
+      - 'hybrid-common-draft.kicad_pcb'
+      - 'hybrid-route-review.kicad_pcb'
+      - 'footprints/Keyboard40.pretty/**'
+      - 'verify-design.py'
+      - '.github/workflows/design-audit.yml'
+  pull_request:
+    paths:
+      - 'case/review.scad'
+      - 'case/verify-mesh.py'
+      - 'case/generate-masking-drawing.py'
+      - 'case/masking-and-hanger-drawing.svg'
+      - 'hybrid-board.py'
+      - 'hybrid-common-draft.kicad_pcb'
+      - 'hybrid-route-review.kicad_pcb'
+      - 'footprints/Keyboard40.pretty/**'
+      - 'verify-design.py'
+      - '.github/workflows/design-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install OpenSCAD
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq openscad
+
+      - name: Run standalone engineering verification
+        run: python3 verify-design.py
+
+      - name: Build enclosure STL and verify mesh & thin walls
+        run: |
+          openscad -o /tmp/case-audit.stl case/review.scad
+          python3 case/verify-mesh.py /tmp/case-audit.stl
+
+      - name: Verify 2D masking drawing is up to date
+        run: |
+          python3 case/generate-masking-drawing.py
+          git diff --exit-code case/masking-and-hanger-drawing.svg
