@@ -2,7 +2,7 @@
 <rect width="1150" height="635" fill="#eef2f3"/>
 <g font-family="DejaVu Sans, sans-serif" fill="#22333b">
 <text x="48" y="50" font-size="28" font-weight="bold">Choc V2 · case concept</text>
-<text x="48" y="82" font-size="15">5° typing angle · chamfered high rim · dimensions provisional</text>
+<text x="48" y="82" font-size="15">0° typing angle · chamfered high rim · dimensions provisional</text>
 <text x="48" y="127" font-size="17" font-weight="bold">Top view</text>
 <rect x="48" y="148" width="602.25" height="281.25" rx="8" fill="#51636d"/>
 <rect x="54.5" y="154.5" width="589.25" height="268.25" rx="4" fill="#d0dce0" stroke="#334852" stroke-width="2"/>
@@ -22,11 +22,11 @@
 <text x="721" y="334" font-size="15">0.8 mm outer chamfer</text>
 <text x="48" y="476" font-size="17" font-weight="bold">Right side · front at left</text>
 <line x1="49" y1="599" x2="650" y2="599" stroke="#85959c"/>
-<path d="M65 580 L65 521 L70 515 L620 467 L626 472 L626 531 Z" fill="#51636d"/>
-<path d="M65 580 L626 531 L626 544 L65 593 Z" fill="#304854"/>
-<path d="M100 590 L118 588 L118 599 L100 599 Z M572 549 L593 547 L593 599 L572 599 Z" fill="#304854"/>
-<line x1="66" y1="566" x2="625" y2="517" stroke="#bde2cf" stroke-width="2" stroke-dasharray="7 5"/>
-<text x="721" y="517" font-size="15">Uniform floor, raised rear feet</text>
-<text x="721" y="546" font-size="15">5° over the case depth ≈ 9.8 mm</text>
+<path d="M65 586 L65 521 L70 515 L620 515 L626 521 L626 586 Z" fill="#51636d"/>
+<path d="M65 586 L626 586 L626 599 L65 599 Z" fill="#304854"/>
+
+<line x1="66" y1="570" x2="625" y2="570" stroke="#bde2cf" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="721" y="517" font-size="15">Uniform, flat floor</text>
+<text x="721" y="546" font-size="15">0° · no separate feet</text>
 <text x="721" y="575" font-size="15">Keycap and connector fit pending</text>
 </g></svg>
