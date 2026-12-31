@@ -90,7 +90,10 @@ python3 case/generate-masking-drawing.py
 | `case/generate-masking-drawing.py` | `case/review.scad` から 2D 工場図面 `case/masking-and-hanger-drawing.svg` を生成 |
 | `case/masking-and-hanger-drawing.svg` | JLC3DP 提出用 2D マスキング・吊り点・断面図面 |
 | `outputs/keyboard40/Keyboard40_Case_RevE_review.stl` | Rev E ケース検証済み STL（試作・再見積もり用） |
-| `hybrid-route-review.kicad_pcb` | KiCad 9 2 層配線済み PCB（Rev E 2.80 × 2.30 mm M2 長穴反映済み） |
+| `outputs/keyboard40/Keyboard40_RevE_PCB_JLCPCB_Gerbers.zip` | **JLCPCB 発注用 PCB Gerber＋ドリル ZIP**（KiCad 9.0.9 DRC 0件・7層＋PTH/NPTH分離） |
+| `outputs/keyboard40/JLCPCB_PCB_ORDER_GUIDE.md` | JLCPCB 単独発注時の設定一覧・検証結果 |
+| `export-jlcpcb-pcb.py` | KiCad 9 DRC 付き JLCPCB Gerber＋ドリル ZIP 生成スクリプト |
+| `hybrid-route-review.kicad_pcb` | KiCad 9 2 層配線済み PCB（Rev E 2.80 × 2.30 mm M2 長穴・F.Mask/B.Mask 反映済み） |
 | `hybrid-common-draft.kicad_pcb` / `hybrid-board.py` | 未配線共用 PCB 下書きと生成スクリプト |
 | `matrix-study.kicad_sch` | KiCad 9 回路図（44 キー＋ダイオード＋XIAO＋LiPo＋J2） |
 | `plate-fit-study.kicad_pcb` / `plate-mx-fit-study.kicad_pcb` | Choc V2 / 5 ピン MX FR-4 プレート検討データ（生成: `plate-study.py`） |
