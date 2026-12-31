@@ -80,7 +80,9 @@ def main():
     source = (ROOT / "board-placement-study.kicad_pcb").read_text(encoding="utf-8").rstrip()
     header, drawing = source[:-1].split("\n(gr_rect", 1)
     header = header.replace('(paper "A4")', '(paper "A3")').replace(
-        '(44 "Edge.Cuts" user)', '(36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen") (49 "F.Fab" user) (44 "Edge.Cuts" user)'
+        '(44 "Edge.Cuts" user)',
+        '(36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen") '
+        '(38 "B.Mask" user) (39 "F.Mask" user) (49 "F.Fab" user) (44 "Edge.Cuts" user)'
     )
     output = [header]
     output.extend(f'(net {number} "{name}")' for number, name in nets.values())
